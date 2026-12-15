@@ -82,7 +82,7 @@
                 <i data-lucide="search-check" class="w-4 h-4"></i><span>Cek Status Seleksi</span>
             </button>
             <button type="button" data-nav="pelatih" onclick="navigateTo('pelatih')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
-                <i data-lucide="lock" class="w-4 h-4"></i><span>Panel Pelatih & Spreadsheet</span>
+                <i data-lucide="lock" class="w-4 h-4"></i><span>Panel Pelatih</span>
             </button>
         </div>
     </header>
@@ -114,7 +114,7 @@
                                 <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.15]">Penerimaan Anggota Baru Drumband GEMA</h1>
                             </div>
                             <p class="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-2xl">
-                                Bergabunglah bersama korps kebanggaan <strong>Gempita Swara Mu'allimien</strong>. <strong>Terbuka untuk seluruh siswa/i Kelas VII sampai Kelas XII tanpa wajib pengalaman musik sebelumnya</strong> - seluruh teknik dasar dilatih dari nol!
+                                Bergabunglah bersama <strong>Gempita Swara Mu'allimien</strong>. <strong>Terbuka untuk seluruh siswa/i Kelas VII sampai Kelas XII tanpa wajib pengalaman musik sebelumnya</strong> - seluruh teknik dasar dilatih dari nol!
                             </p>
                             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                                 <button type="button" onclick="navigateTo('daftar')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-[#111115] font-extrabold text-sm sm:text-base shadow-lg shadow-black/30 transition-all cursor-pointer">
@@ -194,7 +194,7 @@
                     <div class="bg-white border border-zinc-200 rounded-2xl p-6 relative">
                         <div class="w-9 h-9 rounded-xl bg-[#111115] text-yellow-400 font-extrabold text-sm flex items-center justify-center mb-4">1</div>
                         <h3 class="font-bold text-base text-[#111115] mb-2">Isi Formulir Online</h3>
-                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Lengkapi biodata, tinggi badan, dan pilih minat awal divisi instrumen yang masih memiliki kuota tersedia.</p>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Lengkapi biodata dan pilih minat awal divisi instrumen yang masih memiliki kuota tersedia.</p>
                     </div>
                     <div class="bg-white border border-zinc-200 rounded-2xl p-6 relative">
                         <div class="w-9 h-9 rounded-xl bg-[#111115] text-yellow-400 font-extrabold text-sm flex items-center justify-center mb-4">2</div>
@@ -233,14 +233,14 @@
                                 <span class="font-semibold text-sm sm:text-base text-[#111115]">Apakah pilihan divisi di formulir langsung menjadi posisi tetap saya?</span>
                                 <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
                             </button>
-                            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-3">Pilihan divisi pada formulir merupakan minat awal audisi. Keputusan final penempatan instrumen ditentukan oleh pelatih berdasarkan tes ketukan ritme, postur tinggi badan, dan keseimbangan formasi korps.</div>
+                            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-3">Pilihan divisi pada formulir merupakan minat awal audisi. Keputusan final penempatan instrumen ditentukan oleh pelatih berdasarkan tes yang dilaksanakan.</div>
                         </div>
                         <div class="border border-zinc-200 rounded-2xl overflow-hidden">
                             <button type="button" onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-zinc-50 transition-colors cursor-pointer">
                                 <span class="font-semibold text-sm sm:text-base text-[#111115]">Apakah alat musik dan perlengkapan disediakan oleh madrasah?</span>
                                 <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
                             </button>
-                            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-3">Ya, seluruh instrumen utama (Snare, Bellyra, Tenor, Bass, Cymbal, Quarto, Trio, bendera Color Guard, hingga tongkat Mayoret/Gitapati) serta kostum tampil disediakan melalui inventaris ekstrakurikuler madrasah.</div>
+                            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-3">Ya, seluruh instrumen utama (Snare, Bellyra, Tenor, Bass, Cymbal, Quarto, Trio, bendera Color Guard, hingga tongkat Mayoret/Gitapati) disediakan melalui inventaris ekstrakurikuler madrasah.</div>
                         </div>
                         <div class="border border-zinc-200 rounded-2xl overflow-hidden">
                             <button type="button" onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-zinc-50 transition-colors cursor-pointer">
@@ -309,13 +309,8 @@
                                     <p id="err-inputNama" class="hidden text-xs text-red-600 mt-1 font-medium">Nama lengkap wajib diisi.</p>
                                 </div>
                                 <div>
-                                    <label for="inputNis" class="block text-sm font-semibold text-[#111115] mb-1.5">NIS (Nomor Induk Siswa) <span class="text-red-600">*</span></label>
-                                    <input type="text" id="inputNis" required inputmode="numeric" placeholder="Contoh: 2026015" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm font-mono focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
-                                    <p id="err-inputNis" class="hidden text-xs text-red-600 mt-1 font-medium">NIS wajib diisi (minimal 4 angka).</p>
-                                </div>
-                                <div>
                                     <label for="inputKelas" class="block text-sm font-semibold text-[#111115] mb-1.5">Kelas (VII - XII) <span class="text-red-600">*</span></label>
-                                    <input type="text" id="inputKelas" required placeholder="Contoh: VII-A, IX-B, atau XI IPA 1" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
+                                    <input type="text" id="inputKelas" required placeholder="Contoh: VII-1, IX-1, atau XI-I" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
                                     <p id="err-inputKelas" class="hidden text-xs text-red-600 mt-1 font-medium">Kelas wajib diisi.</p>
                                 </div>
                                 <div>
@@ -324,10 +319,6 @@
                                     <p id="err-inputWhatsapp" class="hidden text-xs text-red-600 mt-1 font-medium">Nomor WhatsApp minimal 9 digit.</p>
                                 </div>
                                 <div>
-                                    <label for="inputTinggi" class="block text-sm font-semibold text-[#111115] mb-1.5">Tinggi Badan (cm) <span class="text-red-600">*</span></label>
-                                    <input type="number" id="inputTinggi" required min="110" max="220" inputmode="numeric" placeholder="Contoh: 162" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm font-mono focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
-                                    <p id="err-inputTinggi" class="hidden text-xs text-red-600 mt-1 font-medium">Isi tinggi badan valid (110-220 cm).</p>
-                                </div>
                                 <div class="sm:col-span-2">
                                     <label class="block text-sm font-semibold text-[#111115] mb-1.5">Jenis Kelamin <span class="text-red-600">*</span></label>
                                     <div class="grid grid-cols-2 gap-3">
