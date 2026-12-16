@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drumband GEMA - Gempita Swara Mu'allimien</title>
+    <link rel="icon" type="image/png" href="logo-gema.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        maroon: {
+                            950: '#450A0A',
+                            900: '#6B0F1A',
+                            800: '#7F1D1D',
+                            700: '#991B1B',
+                            600: '#B91C1C'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-[#FAFAFA] text-[#111115] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-maroon-800 selection:text-yellow-300">
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <button type="button" onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-maroon-800 p-0.5 flex items-center justify-center shadow-xs overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="logo-gema.png" alt="Logo Drumband GEMA" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden w-full h-full rounded-full bg-maroon-900 text-yellow-400 flex items-center justify-center">
+                            <i data-lucide="drum" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block font-black text-sm sm:text-base tracking-tight text-[#111115] leading-tight">DRUMBAND GEMA</span>
+                        <span class="block text-[11px] sm:text-xs font-semibold text-maroon-800">Gempita Swara Mu'allimien</span>
+                    </div>
+                </button>
+
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <button type="button" data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Beranda</button>
+                    <button type="button" data-nav="divisi" onclick="navigateTo('divisi')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Divisi &amp; Kuota</button>
+                    <button type="button" data-nav="daftar" onclick="navigateTo('daftar')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Daftar Sekarang</button>
+                    <button type="button" data-nav="status" onclick="navigateTo('status')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Cek Status</button>
+                    <div class="h-5 w-px bg-zinc-200 mx-1"></div>
+                    <button type="button" data-nav="pelatih" onclick="navigateTo('pelatih')" class="nav-link inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>Panel Pelatih</span>
+                    </button>
+                </nav>
+
+                <div class="flex items-center gap-2 md:hidden">
+                    <button type="button" onclick="navigateTo('daftar')" class="px-3.5 py-1.5 rounded-lg bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold shadow-2xs">Daftar</button>
+                    <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="p-2 rounded-xl border border-zinc-200 text-zinc-800 hover:bg-zinc-100 transition-colors cursor-pointer">
+                        <i id="mobileMenuIcon" data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-zinc-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button type="button" data-nav="beranda" onclick="navigateTo('beranda')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+                <i data-lucide="home" class="w-4 h-4"></i><span>Beranda</span>
+            </button>
+            <button type="button" data-nav="divisi" onclick="navigateTo('divisi')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+                <i data-lucide="layers" class="w-4 h-4"></i><span>Divisi &amp; Kuota (10 Alat)</span>
+            </button>
+            <button type="button" data-nav="daftar" onclick="navigateTo('daftar')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+                <i data-lucide="file-edit" class="w-4 h-4"></i><span>Daftar Sekarang</span>
+            </button>
+            <button type="button" data-nav="status" onclick="navigateTo('status')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+                <i data-lucide="search-check" class="w-4 h-4"></i><span>Cek Status Seleksi</span>
+            </button>
+            <button type="button" data-nav="pelatih" onclick="navigateTo('pelatih')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
+                <i data-lucide="lock" class="w-4 h-4"></i><span>Panel Pelatih</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="globalToast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#111115] text-white px-4 py-3.5 rounded-2xl shadow-xl border border-maroon-800 flex items-start gap-3 transition-all">
+        <i id="toastIcon" data-lucide="check-circle" class="w-5 h-5 text-yellow-400 shrink-0 mt-0.5"></i>
+        <div class="text-xs sm:text-sm leading-relaxed" id="toastMessage">Notifikasi</div>
+    </div>
+
+    <main class="flex-grow">
+        <section id="page-beranda" class="page-section">
+            <div class="bg-gradient-to-br from-[#0B0B0E] via-[#18181B] to-[#6B0F1A] text-white relative overflow-hidden">
+                <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#FACC15 1px, transparent 1px); background-size: 24px 24px;"></div>
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 relative">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-6">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-yellow-400/15 text-yellow-300 border border-yellow-400/40">
+                                    <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+                                    Open Recruitment Semester Genap Tahun Ajaran 2026-2027
+                                </span>
+                                <span id="heroSyncBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-black/40 text-zinc-200 border border-white/15">
+                                    <i data-lucide="database" class="w-3.5 h-3.5 text-yellow-400"></i>
+                                    <span id="heroSyncText">Menghubungkan Google Sheets...</span>
+                                </span>
+                            </div>
+                            <div class="space-y-2">
+                                <p class="text-yellow-400 font-bold text-xs sm:text-sm uppercase tracking-widest">Madrasah Mu'allimien Muhammadiyah Leuwiliang-Bogor</p>
+                                <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.15]">Penerimaan Anggota Baru Drumband GEMA</h1>
+                            </div>
+                            <p class="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+                                Bergabunglah bersama <strong>Gempita Swara Mu'allimien</strong>. <strong>Terbuka untuk seluruh siswa/i Kelas VII sampai Kelas XII tanpa wajib pengalaman musik sebelumnya</strong> - seluruh teknik dasar dilatih dari nol!
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                                <button type="button" onclick="navigateTo('daftar')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-[#111115] font-extrabold text-sm sm:text-base shadow-lg shadow-black/30 transition-all cursor-pointer">
+                                    <span>Daftar Sekarang</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="navigateTo('divisi')" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/25 font-semibold text-sm sm:text-base transition-all cursor-pointer">
+                                    <i data-lucide="bar-chart-3" class="w-4 h-4 text-yellow-400"></i>
+                                    <span>Lihat Kuota 10 Divisi</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hidden lg:flex lg:col-span-4 justify-center">
+                            <div class="w-60 h-60 rounded-full bg-white p-3 shadow-2xl border-4 border-yellow-400/80 flex items-center justify-center">
+                                <img src="logo-gema.png" alt="Logo Gempita Swara Mu'allimien" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <div class="hidden text-center p-4">
+                                    <i data-lucide="drum" class="w-16 h-16 text-maroon-800 mx-auto mb-2"></i>
+                                    <span class="block font-black text-xl text-[#111115]">GEMA</span>
+                                    <span class="block text-xs font-bold text-maroon-800">Bergema Selalu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Pendaftar Masuk</span>
+                            <div class="w-8 h-8 rounded-lg bg-maroon-900/10 text-maroon-800 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></div>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="statTotalApplicants" class="text-2xl sm:text-3xl font-extrabold text-[#111115]">0</span>
+                            <span class="text-xs font-medium text-zinc-500">Siswa</span>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Sisa Kuota Total</span>
+                            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-4 h-4"></i></div>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="statRemainingSlots" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">41</span>
+                            <span id="statTotalCapacity" class="text-xs font-medium text-zinc-500">/ 41 Slot</span>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Divisi Instrumen</span>
+                            <div class="w-8 h-8 rounded-lg bg-yellow-400/20 text-yellow-700 flex items-center justify-center"><i data-lucide="music-2" class="w-4 h-4"></i></div>
+                        </div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-[#111115]">10</span>
+                            <span class="text-xs font-medium text-zinc-500">Posisi Lengkap</span>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-xs">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Jadwal Latihan</span>
+                            <div class="w-8 h-8 rounded-lg bg-[#111115] text-yellow-400 flex items-center justify-center"><i data-lucide="calendar-clock" class="w-4 h-4"></i></div>
+                        </div>
+                        <div class="text-sm sm:text-base font-extrabold text-[#111115] leading-snug">Hari Selasa</div>
+                        <div class="text-xs font-medium text-maroon-800 mt-0.5">15.30 - 17.00 WIB</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-maroon-800">Panduan Bergabung</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111115] mt-1">Alur Pendaftaran 4 Tahap</h2>
+                    <p class="text-sm text-zinc-600 mt-2">Ikuti langkah berikut untuk bergabung dengan Drumband Gempita Swara Mu'allimien.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-6 relative">
+                        <div class="w-9 h-9 rounded-xl bg-[#111115] text-yellow-400 font-extrabold text-sm flex items-center justify-center mb-4">1</div>
+                        <h3 class="font-bold text-base text-[#111115] mb-2">Masukkan PIN &amp; Isi Formulir</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Masukkan kode PIN pendaftaran saat sesi dibuka, lalu lengkapi biodata dan pilih divisi yang masih tersedia.</p>
+                    </div>
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-6 relative">
+                        <div class="w-9 h-9 rounded-xl bg-[#111115] text-yellow-400 font-extrabold text-sm flex items-center justify-center mb-4">2</div>
+                        <h3 class="font-bold text-base text-[#111115] mb-2">Konfirmasi Panitia</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Simpan nomor pendaftaran Anda. Panitia akan menghubungi nomor WhatsApp terdaftar untuk informasi latihan perdana.</p>
+                    </div>
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-6 relative">
+                        <div class="w-9 h-9 rounded-xl bg-[#111115] text-yellow-400 font-extrabold text-sm flex items-center justify-center mb-4">3</div>
+                        <h3 class="font-bold text-base text-[#111115] mb-2">Pengenalan &amp; Pemetaan</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Mengikuti latihan rutin setiap hari Selasa pukul 15.30-17.00 WIB untuk pengenalan ritme dasar, PBB, dan pemetaan alat oleh pelatih.</p>
+                    </div>
+                    <div class="bg-white border border-zinc-200 rounded-2xl p-6 relative">
+                        <div class="w-9 h-9 rounded-xl bg-maroon-800 text-yellow-300 font-extrabold text-sm flex items-center justify-center mb-4">4</div>
+                        <h3 class="font-bold text-base text-[#111115] mb-2">Penetapan Divisi Resmi</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Cek status penerimaan dan penetapan divisi final dari pelatih melalui menu <strong>Cek Status</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border-t border-zinc-200 py-14 sm:py-16">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6">
+                    <div class="text-center mb-10">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-maroon-800">Tanya Jawab</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111115] mt-1">Pertanyaan yang Sering Diajukan</h2>
+                    </div>
+                    <div class="space-y-3" id="faqContainer">
+                        <div class="border border-zinc-200 rounded-2xl overflow-hidden">
+                            <button type="button" onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-zinc-50 transition-colors cursor-pointer">
+                                <span class="font-semibold text-sm sm:text-base text-[#111115]">Dari mana saya mendapatkan Kode PIN Pendaftaran?</span>
+                                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-3">Kode PIN Pendaftaran dibagikan langsung oleh pelatih atau panitia tepat saat waktu sesi pendaftaran dibuka agar seluruh pendaftar memiliki kesempatan yang adil.</div>
+                        </div>
+                        <div class="border border-zinc-200 rounded-2xl overflow-hidden">
+                            <button type="button" onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-zinc-50 transition-colors cursor-pointer">
+                                <span class="font-semibold text-sm sm:text-base text-[#111115]">Apakah harus sudah bisa bermain alat musik sebelum mendaftar?</span>
+                                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-3">Tidak wajib. Sebagian besar anggota baru memulai dari nol. Pelatih dan pengurus akan membimbing teknik dasar memegang stik, membaca ketukan ritme, maupun gerakan bendera secara bertahap.</div>
+                        </div>
+                        <div class="border border-zinc-200 rounded-2xl overflow-hidden">
+                            <button type="button" onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-zinc-50 transition-colors cursor-pointer">
+                                <span class="font-semibold text-sm sm:text-base text-[#111115]">Apakah pilihan divisi di formulir langsung menjadi posisi tetap saya?</span>
+                                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-3">Pilihan divisi pada formulir merupakan minat awal audisi. Keputusan final penempatan instrumen ditentukan oleh pelatih berdasarkan tes yang dilaksanakan.</div>
+                        </div>
+                        <div class="border border-zinc-200 rounded-2xl overflow-hidden">
+                            <button type="button" onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 bg-white hover:bg-zinc-50 transition-colors cursor-pointer">
+                                <span class="font-semibold text-sm sm:text-base text-[#111115]">Kapan jadwal latihan rutin dilaksanakan?</span>
+                                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+                            </button>
+                            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-3">Latihan rutin Drumband GEMA dilaksanakan di luar jam pelajaran efektif setiap <strong>hari Selasa pukul 15.30 - 17.00 WIB</strong> bertempat di lingkungan Madrasah Mu'allimien Muhammadiyah Leuwiliang-Bogor.</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 bg-gradient-to-r from-[#111115] to-maroon-900 rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 border border-maroon-800">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-extrabold">Siap Mengambil Bagian di Barisan GEMA?</h3>
+                            <p class="text-zinc-200 text-xs sm:text-sm mt-1">Siapkan Kode PIN Pendaftaran Anda sebelum kuota divisi terpenuhi.</p>
+                        </div>
+                        <button type="button" onclick="navigateTo('daftar')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-[#111115] font-extrabold text-sm transition-colors cursor-pointer shrink-0">Isi Formulir Pendaftaran</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-divisi" class="page-section hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-maroon-800">Formasi Pasukan GEMA</span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111115] mt-1">10 Divisi &amp; Kuota Instrumen</h1>
+                        <p class="text-sm text-zinc-600 mt-1.5 max-w-2xl">Pilih minat posisi awal yang paling sesuai dengan karaktermu. Divisi yang kuota pendaftarnya telah penuh otomatis terkunci di formulir.</p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 self-start md:self-auto">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span><span>Tersedia</span>
+                        <span class="mx-1 text-zinc-300">|</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-maroon-700"></span><span>Kuota Penuh (Terkunci)</span>
+                    </div>
+                </div>
+                <div id="divisionsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <section id="page-daftar" class="page-section hidden">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+
+                <div id="registrationPinGate" class="max-w-md mx-auto bg-white border border-zinc-200 rounded-2xl shadow-xs overflow-hidden">
+                    <div class="bg-gradient-to-r from-[#111115] to-maroon-900 text-white p-6 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-yellow-400/20 border border-yellow-400/40 text-yellow-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="key-round" class="w-6 h-6"></i>
+                        </div>
+                        <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-yellow-400 text-[#111115] uppercase tracking-wider mb-2">Sistem War Pendaftaran</span>
+                        <h1 class="text-xl font-extrabold text-white">Gerbang Formulir GEMA</h1>
+                    </div>
+
+                    <div id="regClosedNotice" class="hidden p-6 sm:p-8 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-red-50 text-maroon-800 flex items-center justify-center mx-auto">
+                            <i data-lucide="lock" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-lg font-extrabold text-[#111115]">Pendaftaran Sedang Ditutup</h2>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                            Formulir pendaftaran belum dibuka atau sesi pengisian telah ditutup oleh pelatih. Pantau pengumuman dari panitia untuk jadwal pembukaan berikutnya.
+                        </p>
+                    </div>
+
+                    <form id="regPinGateForm" class="p-6 sm:p-8 space-y-4">
+                        <p class="text-xs sm:text-sm text-zinc-600 text-center leading-relaxed">
+                            Masukkan <strong>Kode PIN Pendaftaran</strong> yang dibagikan oleh pelatih untuk membuka akses formulir pengisian data.
+                        </p>
+                        <div id="pendingDivBadge" class="hidden p-2.5 rounded-xl bg-yellow-50 border border-yellow-300 text-center text-xs font-semibold text-zinc-800">
+                            Minat divisi terpilih: <strong id="pendingDivName" class="text-maroon-800">-</strong>
+                        </div>
+                        <div class="relative">
+                            <input type="password" id="regPinInput" maxlength="20" required autocomplete="off" placeholder="Masukkan PIN Pendaftaran" class="w-full text-center uppercase tracking-widest text-lg font-extrabold py-3.5 px-11 rounded-xl border border-zinc-200 focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15">
+                            <button type="button" onclick="toggleRegPinVisibility()" aria-label="Tampilkan PIN" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-zinc-400 hover:text-zinc-700 cursor-pointer">
+                                <i id="regPinEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <p id="regPinError" class="hidden text-xs text-red-600 text-center font-semibold">Kode PIN pendaftaran salah. Pastikan sesuai dengan yang dibagikan pelatih.</p>
+                        <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                            <i data-lucide="unlock" class="w-4 h-4 text-yellow-400"></i>
+                            <span>Buka Formulir Pendaftaran</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div id="registrationFormCard" class="hidden bg-white border border-zinc-200 rounded-2xl shadow-xs overflow-hidden">
+                    <div class="bg-gradient-to-r from-[#111115] to-maroon-900 text-white p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-yellow-400 font-bold text-xs uppercase tracking-wider">
+                                <i data-lucide="clipboard-list" class="w-4 h-4"></i><span>Formulir Resmi Anggota Baru GEMA</span>
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span id="formRemainingPill" class="px-3 py-1 rounded-full text-xs font-bold bg-black/40 text-yellow-300 border border-white/15">Memuat kuota...</span>
+                                <button type="button" onclick="lockRegistrationForm()" title="Kunci Kembali Formulir" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-zinc-200 border border-white/15 transition-colors cursor-pointer">
+                                    <i data-lucide="lock" class="w-3 h-3"></i><span>Kunci</span>
+                                </button>
+                            </div>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Pendaftaran Peserta Drumband</h1>
+                        <p class="text-zinc-200 text-xs sm:text-sm mt-1.5 leading-relaxed">Terbuka untuk siswa/i Kelas VII - XII. Instrumen yang kuota pendaftarnya sudah terpenuhi otomatis terkunci.</p>
+                    </div>
+
+                    <form id="registrationForm" class="p-6 sm:p-8 space-y-6" novalidate>
+                        <div id="formAlert" class="hidden p-4 rounded-xl border text-xs sm:text-sm flex items-start gap-3">
+                            <i id="formAlertIcon" data-lucide="alert-circle" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                            <div id="formAlertText" class="leading-relaxed font-medium"></div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-maroon-800 border-b border-zinc-100 pb-2">1. Data Identitas Siswa</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="sm:col-span-2">
+                                    <label for="inputNama" class="block text-sm font-semibold text-[#111115] mb-1.5">Nama Lengkap Siswa <span class="text-red-600">*</span></label>
+                                    <input type="text" id="inputNama" required placeholder="Contoh: Gibran Rakabuming Raka" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
+                                    <p id="err-inputNama" class="hidden text-xs text-red-600 mt-1 font-medium">Nama lengkap wajib diisi.</p>
+                                </div>
+                                <div>
+                                    <label for="inputKelas" class="block text-sm font-semibold text-[#111115] mb-1.5">Kelas (VII - XII) <span class="text-red-600">*</span></label>
+                                    <div class="relative">
+                                        <select id="inputKelas" required class="w-full appearance-none px-4 py-3 pr-10 rounded-xl border border-zinc-200 bg-white text-sm font-medium text-[#111115] focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
+                                            <option value="" disabled selected>-- Pilih Kelas --</option>
+                                            <optgroup label="Kelas VII">
+                                                <option value="VII-1">VII-1</option>
+                                                <option value="VII-2">VII-2</option>
+                                                <option value="VII-3">VII-3</option>
+                                                <option value="VII-4">VII-4</option>
+                                                <option value="VII-5">VII-5</option>
+                                            </optgroup>
+                                            <optgroup label="Kelas VIII">
+                                                <option value="VIII-1">VIII-1</option>
+                                                <option value="VIII-2">VIII-2</option>
+                                                <option value="VIII-3">VIII-3</option>
+                                                <option value="VIII-4">VIII-4</option>
+                                                <option value="VIII-5">VIII-5</option>
+                                            </optgroup>
+                                            <optgroup label="Kelas IX">
+                                                <option value="IX-1">IX-1</option>
+                                                <option value="IX-2">IX-2</option>
+                                                <option value="IX-3">IX-3</option>
+                                                <option value="IX-4">IX-4</option>
+                                                <option value="IX-5">IX-5</option>
+                                            </optgroup>
+                                            <optgroup label="Kelas X">
+                                                <option value="X-1">X-1</option>
+                                                <option value="X-2">X-2</option>
+                                                <option value="X-3">X-3</option>
+                                            </optgroup>
+                                            <optgroup label="Kelas XI">
+                                                <option value="XI-1">XI-1</option>
+                                                <option value="XI-2">XI-2</option>
+                                                <option value="XI-3">XI-3</option>
+                                            </optgroup>
+                                            <optgroup label="Kelas XII">
+                                                <option value="XII-1">XII-1</option>
+                                                <option value="XII-2">XII-2</option>
+                                                <option value="XII-3">XII-3</option>
+                                            </optgroup>
+                                        </select>
+                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-zinc-500"><i data-lucide="chevron-down" class="w-4 h-4"></i></div>
+                                    </div>
+                                    <p id="err-inputKelas" class="hidden text-xs text-red-600 mt-1 font-medium">Pilih kelas terlebih dahulu.</p>
+                                </div>
+                                <div>
+                                    <label for="inputWhatsapp" class="block text-sm font-semibold text-[#111115] mb-1.5">Nomor WhatsApp Aktif <span class="text-red-600">*</span></label>
+                                    <input type="tel" id="inputWhatsapp" required inputmode="numeric" placeholder="Contoh: 085712345678" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm font-mono focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
+                                    <p id="err-inputWhatsapp" class="hidden text-xs text-red-600 mt-1 font-medium">Nomor WhatsApp minimal 9 digit.</p>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-sm font-semibold text-[#111115] mb-1.5">Jenis Kelamin <span class="text-red-600">*</span></label>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="inputGender" value="Laki-laki" class="peer sr-only">
+                                            <div class="py-3 px-3 rounded-xl border border-zinc-200 text-xs sm:text-sm font-semibold text-zinc-700 text-center peer-checked:bg-[#111115] peer-checked:border-[#111115] peer-checked:text-yellow-400 transition-all">Laki-laki</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="inputGender" value="Perempuan" class="peer sr-only">
+                                            <div class="py-3 px-3 rounded-xl border border-zinc-200 text-xs sm:text-sm font-semibold text-zinc-700 text-center peer-checked:bg-maroon-800 peer-checked:border-maroon-800 peer-checked:text-white transition-all">Perempuan</div>
+                                        </label>
+                                    </div>
+                                    <p id="err-inputGender" class="hidden text-xs text-red-600 mt-1 font-medium">Pilih jenis kelamin.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
+                                <h2 class="text-xs font-bold uppercase tracking-wider text-maroon-800">2. Minat Divisi Instrumen</h2>
+                                <span class="text-[11px] font-medium text-zinc-500">Otomatis terkunci jika penuh</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-yellow-50 border border-yellow-300/80 text-xs text-zinc-800 flex items-start gap-2.5 leading-relaxed">
+                                <i data-lucide="info" class="w-4 h-4 text-maroon-800 shrink-0 mt-0.5"></i>
+                                <span><strong>Catatan Pelatih:</strong> Pilihan divisi di bawah ini merupakan <strong>minat awal</strong>. Penempatan instrumen final ditentukan oleh pelatih berdasarkan evaluasi ritme, postur tinggi badan, dan kebutuhan formasi tim.</span>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-[#111115] mb-2">Pilih Cepat Minat Divisi Utama <span class="text-red-600">*</span></label>
+                                <div id="quickPickGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+                            </div>
+
+                            <div>
+                                <label for="selectDivisiUtama" class="block text-sm font-semibold text-[#111115] mb-1.5">Konfirmasi Minat Divisi Utama <span class="text-red-600">*</span></label>
+                                <div class="relative">
+                                    <select id="selectDivisiUtama" required class="w-full appearance-none px-4 py-3 pr-10 rounded-xl border border-zinc-200 bg-white text-sm font-medium text-[#111115] focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors"></select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-zinc-500"><i data-lucide="chevron-down" class="w-4 h-4"></i></div>
+                                </div>
+                                <p id="err-selectDivisiUtama" class="hidden text-xs text-red-600 mt-1 font-medium">Pilih salah satu divisi yang masih tersedia.</p>
+                            </div>
+
+                            <div>
+                                <label for="selectDivisiCadangan" class="block text-sm font-semibold text-[#111115] mb-1.5">Pilihan Divisi Cadangan <span class="text-zinc-400 font-normal">(Opsional - berbeda dari divisi utama)</span></label>
+                                <div class="relative">
+                                    <select id="selectDivisiCadangan" class="w-full appearance-none px-4 py-3 pr-10 rounded-xl border border-zinc-200 bg-white text-sm text-[#111115] focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors"></select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-zinc-500"><i data-lucide="chevron-down" class="w-4 h-4"></i></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-2">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-maroon-800 border-b border-zinc-100 pb-2">3. Pengalaman &amp; Kondisi Fisik</h2>
+                            <div>
+                                <label for="inputCatatan" class="block text-sm font-semibold text-[#111115] mb-1.5">Catatan Kesehatan / Pengalaman Musik &amp; PBB <span class="text-zinc-400 font-normal">(Opsional)</span></label>
+                                <textarea id="inputCatatan" rows="3" placeholder="Contoh: Pernah ikut drumband posisi Bellyra. Kondisi fisik sehat, tidak ada riwayat asma." class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors"></textarea>
+                            </div>
+
+                            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 cursor-pointer hover:bg-zinc-100/70 transition-colors">
+                                <input type="checkbox" id="inputIzin" required class="mt-0.5 w-4 h-4 rounded border-zinc-300 text-maroon-800 focus:ring-maroon-800 cursor-pointer">
+                                <span class="text-xs sm:text-sm text-zinc-700 leading-relaxed select-none">Saya menyatakan data di atas benar, telah mendapat izin orang tua/wali untuk mengikuti latihan Drumband GEMA, dan bersedia ditempatkan pada divisi sesuai keputusan pelatih. <span class="text-red-600 font-bold">*</span></span>
+                            </label>
+                            <p id="err-inputIzin" class="hidden text-xs text-red-600 mt-1 font-medium">Anda wajib menyetujui pernyataan di atas.</p>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" id="btnSubmitForm" class="w-full py-4 px-6 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-extrabold text-sm sm:text-base shadow-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                                <i data-lucide="send" class="w-4 h-4 text-yellow-400"></i>
+                                <span id="btnSubmitText">Kirim Formulir Pendaftaran</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="registrationSuccessCard" class="hidden bg-white border border-zinc-200 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="bg-gradient-to-r from-[#111115] to-maroon-900 text-white p-6 sm:p-8 text-center">
+                        <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center mx-auto mb-3"><i data-lucide="badge-check" class="w-8 h-8 text-yellow-400"></i></div>
+                        <h2 class="text-2xl font-extrabold">Pendaftaran Berhasil Dicatat!</h2>
+                        <p class="text-zinc-200 text-xs sm:text-sm mt-1">Simpan nomor registrasi di bawah ini untuk mengecek status penempatan Anda.</p>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div class="bg-zinc-50 border-2 border-dashed border-maroon-800/40 rounded-2xl p-5 text-center">
+                            <span class="text-xs font-bold uppercase tracking-widest text-zinc-500">Nomor Registrasi Anda</span>
+                            <div id="receiptRegNumber" class="text-3xl font-black font-mono text-maroon-800 mt-1 tracking-wider">REG-1001</div>
+                            <span id="receiptSyncBadge" class="inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Terkirim ke Google Sheets Panitia</span>
+                        </div>
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <div class="flex justify-between py-2 border-b border-zinc-100"><span class="text-zinc-500">Nama Lengkap</span><span id="receiptNama" class="font-bold text-[#111115]">-</span></div>
+                            <div class="flex justify-between py-2 border-b border-zinc-100"><span class="text-zinc-500">Kelas / Jenis Kelamin</span><span id="receiptNisKelas" class="font-semibold text-[#111115]">-</span></div>
+                            <div class="flex justify-between py-2 border-b border-zinc-100"><span class="text-zinc-500">Minat Divisi Utama</span><span id="receiptDivisi" class="font-bold text-maroon-800">-</span></div>
+                            <div class="flex justify-between py-2"><span class="text-zinc-500">Divisi Cadangan</span><span id="receiptCadangan" class="font-semibold text-zinc-700">-</span></div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-yellow-50 border border-yellow-200 text-xs text-zinc-700 leading-relaxed">
+                            <strong>Catatan:</strong> Pilihan divisi di atas merupakan minat awal audisi. Penempatan instrumen final ditentukan oleh pelatih.
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button type="button" id="btnGoToCheckStatus" class="py-3.5 px-5 rounded-xl bg-[#111115] hover:bg-zinc-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                                <i data-lucide="search-check" class="w-4 h-4 text-yellow-400"></i><span>Cek Status Sekarang</span>
+                            </button>
+                            <button type="button" onclick="resetFormForAnother()" class="py-3.5 px-5 rounded-xl bg-white border border-zinc-300 hover:bg-zinc-50 text-zinc-700 font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                                <i data-lucide="user-plus" class="w-4 h-4"></i><span>Daftarkan Peserta Lain</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-status" class="page-section hidden">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-maroon-800">Portal Pengumuman GEMA</span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111115] mt-1">Cek Status Pendaftaran &amp; Seleksi</h1>
+                    <p class="text-sm text-zinc-600 mt-2">Masukkan <strong>Nomor Pendaftaran</strong> atau <strong>Nama Lengkap</strong> untuk melihat status keanggotaan dan keputusan pelatih.</p>
+                </div>
+                <div class="bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs">
+                    <form id="statusSearchForm" class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-grow">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400"><i data-lucide="search" class="w-4 h-4"></i></div>
+                            <input type="text" id="statusSearchInput" required placeholder="Ketik No. Registrasi (REG-1001) atau Nama Siswa..." class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15">
+                        </div>
+                        <button type="submit" class="px-6 py-3.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-bold text-sm transition-colors cursor-pointer shrink-0">Cari Data</button>
+                    </form>
+                </div>
+                <div id="statusResultArea" class="mt-6 hidden"></div>
+            </div>
+        </section>
+
+        <section id="page-pelatih" class="page-section hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+                <div id="coachLoginBox" class="max-w-md mx-auto bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-maroon-900 text-yellow-400 flex items-center justify-center mx-auto mb-4"><i data-lucide="shield-lock" class="w-6 h-6"></i></div>
+                    <h1 class="text-xl font-extrabold text-[#111115]">Akses Panel Pelatih &amp; Pengurus</h1>
+                    <p class="text-xs sm:text-sm text-zinc-500 mt-1.5">Masukkan kode akses pelatih untuk mengatur PIN war, kuota instrumen, verifikasi kelulusan, dan sinkronisasi Google Sheets.</p>
+                    <form id="coachLoginForm" class="mt-6 space-y-4">
+                        <div class="relative">
+                            <input type="password" id="coachPinInput" maxlength="20" required placeholder="Masukkan Kode PIN" class="w-full text-center tracking-widest text-lg font-bold py-3.5 px-11 rounded-xl border border-zinc-200 focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15">
+                            <button type="button" onclick="togglePinVisibility()" aria-label="Tampilkan PIN" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-zinc-400 hover:text-zinc-700 cursor-pointer"><i id="pinEyeIcon" data-lucide="eye" class="w-4 h-4"></i></button>
+                        </div>
+                        <p id="coachPinError" class="hidden text-xs text-red-600 font-medium">Kode PIN salah. Periksa kembali huruf kapital dan angka.</p>
+                        <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-[#111115] hover:bg-zinc-800 text-yellow-400 font-extrabold text-sm transition-colors cursor-pointer">Buka Dashboard Pelatih</button>
+                    </form>
+                </div>
+
+                <div id="coachDashboard" class="hidden space-y-6">
+                    <div class="bg-gradient-to-r from-[#111115] to-maroon-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2 text-yellow-400 text-xs font-bold uppercase tracking-wider"><i data-lucide="sliders" class="w-4 h-4"></i><span>Control Center Pelatih GEMA</span></div>
+                            <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Manajemen Kuota, PIN War &amp; Google Sheets</h1>
+                        </div>
+                        <button type="button" onclick="logoutCoach()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-black/40 hover:bg-black/60 text-zinc-200 border border-white/15 text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto">
+                            <i data-lucide="log-out" class="w-4 h-4"></i><span>Kunci Panel</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 border-b border-zinc-200 pb-3">
+                        <button type="button" data-coach-tab="quota" onclick="switchCoachTab('quota')" class="coach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span>1. PIN War &amp; Kuota (10 Alat)</span>
+                        </button>
+                        <button type="button" data-coach-tab="applicants" onclick="switchCoachTab('applicants')" class="coach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="table" class="w-4 h-4"></i><span>2. Data Pendaftar (Spreadsheet)</span>
+                        </button>
+                        <button type="button" data-coach-tab="gsheet" onclick="switchCoachTab('gsheet')" class="coach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="sheet" class="w-4 h-4"></i><span>3. Integrasi Google Sheets</span>
+                        </button>
+                    </div>
+
+                    <div id="coach-tab-quota" class="coach-tab-panel space-y-6">
+                        <div class="bg-white border border-zinc-200 rounded-2xl p-6 space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 pb-4">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-yellow-400 text-[#111115]">SISTEM WAR</span>
+                                        <h2 class="text-lg font-extrabold text-[#111115]">Kode PIN Akses Formulir Pendaftaran</h2>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-zinc-500 mt-1">Siswa wajib memasukkan kode PIN ini sebelum mengisi formulir. Bagikan kode ini tepat saat sesi pendaftaran dimulai.</p>
+                                </div>
+                                <span id="regStatusBadgeCoach" class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto">Status: Pendaftaran Dibuka</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                                <div class="md:col-span-5">
+                                    <label for="coachRegPinInput" class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1.5">Kode PIN Pendaftaran Aktif</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="coachRegPinInput" maxlength="20" placeholder="Contoh: GEMA2027" class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-zinc-50 text-base font-black font-mono uppercase tracking-widest text-maroon-800 focus:outline-none focus:border-maroon-800 focus:bg-white">
+                                        <button type="button" onclick="copyRegPinToClipboard()" title="Salin PIN untuk dibagikan" class="px-3.5 py-3 rounded-xl border border-zinc-200 hover:bg-zinc-100 text-zinc-700 font-semibold text-xs flex items-center gap-1.5 shrink-0 cursor-pointer">
+                                            <i data-lucide="copy" class="w-4 h-4"></i><span>Salin</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="md:col-span-4">
+                                    <label for="coachRegStatusSelect" class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1.5">Akses Gerbang Formulir</label>
+                                    <select id="coachRegStatusSelect" class="w-full px-4 py-3 rounded-xl border border-zinc-300 bg-white text-sm font-bold text-[#111115] focus:outline-none focus:border-maroon-800">
+                                        <option value="OPEN">Dibuka (Wajib Masukkan PIN)</option>
+                                        <option value="CLOSED">Ditutup Sementara (Kunci Total)</option>
+                                    </select>
+                                </div>
+                                <div class="md:col-span-3">
+                                    <button type="button" onclick="saveRegistrationPinSettings()" class="w-full py-3 px-4 rounded-xl bg-[#111115] hover:bg-maroon-800 text-yellow-400 hover:text-white font-extrabold text-xs sm:text-sm transition-colors cursor-pointer">Simpan Pengaturan PIN</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-zinc-200 rounded-2xl p-6 space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <h2 class="text-lg font-extrabold text-[#111115]">Batas Kuota Maksimal Per Instrumen</h2>
+                                    <p class="text-xs sm:text-sm text-zinc-500">Ubah angka kuota di bawah ini. Jika jumlah pendaftar &ge; kuota maksimal, pilihan otomatis terkunci di formulir pendaftaran.</p>
+                                </div>
+                                <button type="button" onclick="saveQuotaSettings()" class="px-5 py-3 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer shrink-0">Simpan Perubahan Kuota</button>
+                            </div>
+                            <div id="quotaConfigGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+                        </div>
+                    </div>
+
+                    <div id="coach-tab-applicants" class="coach-tab-panel hidden bg-white border border-zinc-200 rounded-2xl p-6 space-y-5">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-[#111115]">Database Pendaftar Masuk</h2>
+                                <p class="text-xs text-zinc-500">Perubahan status seleksi dan tombol hapus akan langsung disinkronkan ke Google Sheets.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <select id="filterDivisionSelect" onchange="renderCoachApplicantsTable()" class="px-3.5 py-2 rounded-xl border border-zinc-200 text-xs font-semibold text-zinc-700 bg-zinc-50 focus:outline-none">
+                                    <option value="ALL">Semua Divisi (10 Alat)</option>
+                                </select>
+                                <button type="button" onclick="syncFromGoogleSheet(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111115] hover:bg-zinc-800 text-yellow-400 text-xs font-bold transition-colors cursor-pointer">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Tarik Data Sheets</span>
+                                </button>
+                                <button type="button" onclick="exportToCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Unduh CSV</span>
+                                </button>
+                                <button type="button" onclick="clearLocalCacheAndResync()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-zinc-200 hover:bg-zinc-100 text-zinc-600 text-xs font-semibold transition-colors cursor-pointer">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Segarkan Ulang</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="border border-zinc-200 rounded-xl overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-zinc-100 border-b border-zinc-200 text-zinc-700 font-bold">
+                                        <th class="py-3 px-3 border-r border-zinc-200">No. Reg</th>
+                                        <th class="py-3 px-3 border-r border-zinc-200">Nama Lengkap</th>
+                                        <th class="py-3 px-3 border-r border-zinc-200">Kelas</th>
+                                        <th class="py-3 px-3 border-r border-zinc-200">Gender</th>
+                                        <th class="py-3 px-3 border-r border-zinc-200">WhatsApp</th>
+                                        <th class="py-3 px-3 border-r border-zinc-200">Minat Utama</th>
+                                        <th class="py-3 px-3 border-r border-zinc-200">Cadangan</th>
+                                        <th class="py-3 px-3 border-r border-zinc-200">Status Seleksi</th>
+                                        <th class="py-3 px-3 text-center">Hapus</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="coachApplicantsBody" class="divide-y divide-zinc-200 bg-white"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="coach-tab-gsheet" class="coach-tab-panel hidden bg-white border border-zinc-200 rounded-2xl p-6 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-100 pb-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-[#111115]">Koneksi Google Apps Script (Web App)</h2>
+                                <p class="text-xs sm:text-sm text-zinc-500">Mendukung sinkronisasi 2 arah: tambah pendaftar, ubah status seleksi, hapus baris, dan simpan PIN War.</p>
+                            </div>
+                            <span id="gsheetTabBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto">Terhubung ke Google Sheets</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <label for="gsheetUrlInput" class="block text-sm font-bold text-[#111115]">URL Google Apps Script Web App (<code class="font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded">.../exec</code>)</label>
+                            <div class="flex flex-col sm:flex-row gap-2.5">
+                                <input type="url" id="gsheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="flex-grow px-4 py-3 rounded-xl border border-zinc-200 text-sm font-mono focus:outline-none focus:border-maroon-800">
+                                <button type="button" onclick="saveGoogleSheetUrl()" class="px-5 py-3 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0">Simpan URL</button>
+                                <button type="button" onclick="syncFromGoogleSheet(false)" class="px-4 py-3 rounded-xl bg-[#111115] hover:bg-zinc-800 text-yellow-400 text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i><span>Uji Sinkronisasi</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Kode Google Apps Script (Create, Update, Delete &amp; PIN War)</span>
+                                <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold transition-colors cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i><span id="copyCodeBtnLabel">Salin Kode Apps Script</span>
+                                </button>
+                            </div>
+                            <pre id="appsScriptSource" class="bg-[#111115] text-zinc-100 p-4 rounded-2xl overflow-x-auto text-xs font-mono leading-relaxed select-all">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetData = ss.getSheetByName("Pendaftar") || ss.getSheets()[0];
+  var rows = sheetData.getDataRange().getValues();
+  var applicants = [];
+
+  for (var i = 1; i &lt; rows.length; i++) {
+    if (!rows[i][1]) continue;
+    applicants.push({
+      regNumber: String(rows[i][1]).trim(),
+      nis: String(rows[i][2]).replace(/^'/, "").trim(),
+      nama: String(rows[i][3]).trim(),
+      kelas: String(rows[i][4]).trim(),
+      gender: String(rows[i][5]).trim(),
+      whatsapp: String(rows[i][6]).replace(/^'/, "").trim(),
+      divisiUtama: String(rows[i][7]).trim(),
+      divisiCadangan: String(rows[i][8]).trim(),
+      catatan: String(rows[i][9]).trim(),
+      status: String(rows[i][10] || "Menunggu Tes").trim(),
+      tinggiBadan: String(rows[i][11] || "-").trim()
+    });
+  }
+
+  var sheetSettings = ss.getSheetByName("Pengaturan");
+  var regPin = "";
+  var regOpen = true;
+  if (sheetSettings &amp;&amp; sheetSettings.getLastRow() &gt;= 2) {
+    var sVals = sheetSettings.getRange(2, 1, 1, 2).getValues()[0];
+    if (sVals[0]) regPin = String(sVals[0]).trim();
+    if (sVals[1] !== "" &amp;&amp; sVals[1] !== null) regOpen = String(sVals[1]).trim() !== "TUTUP";
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      status: "success",
+      applicants: applicants,
+      regPin: regPin,
+      regOpen: regOpen
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var payload = JSON.parse(e.postData.contents);
+    var action = payload.action || "create";
+
+    if (action === "saveSettings") {
+      var sSheet = ss.getSheetByName("Pengaturan") || ss.insertSheet("Pengaturan");
+      sSheet.clear();
+      sSheet.appendRow(["PIN Pendaftaran", "Status Pendaftaran", "Terakhir Diubah"]);
+      sSheet.getRange(1, 1, 1, 3).setFontWeight("bold").setBackground("#F4F4F5");
+      sSheet.appendRow([
+        String(payload.regPin || "GEMA2027").trim().toUpperCase(),
+        payload.regOpen === false ? "TUTUP" : "BUKA",
+        new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })
+      ]);
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "success", message: "Pengaturan PIN berhasil disimpan." }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var sheet = ss.getSheetByName("Pendaftar") || ss.getSheets()[0];
+    sheet.setName("Pendaftar");
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        "Timestamp", "No. Pendaftaran", "NIS", "Nama Lengkap", "Kelas",
+        "Jenis Kelamin", "No. WhatsApp", "Divisi Utama", "Divisi Cadangan",
+        "Catatan", "Status Seleksi", "Tinggi Badan"
+      ]);
+      sheet.getRange(1, 1, 1, 12).setFontWeight("bold").setBackground("#F4F4F5");
+    }
+
+    var rows = sheet.getDataRange().getValues();
+
+    if (action === "delete") {
+      var targetReg = String(payload.regNumber || "").trim();
+      for (var d = rows.length - 1; d &gt;= 1; d--) {
+        if (String(rows[d][1]).trim() === targetReg) {
+          sheet.deleteRow(d + 1);
+          return ContentService
+            .createTextOutput(JSON.stringify({ status: "success", message: "Data berhasil dihapus." }))
+            .setMimeType(ContentService.MimeType.JSON);
+        }
+      }
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "error", message: "Data tidak ditemukan." }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === "updateStatus") {
+      var updReg = String(payload.regNumber || "").trim();
+      for (var u = 1; u &lt; rows.length; u++) {
+        if (String(rows[u][1]).trim() === updReg) {
+          sheet.getRange(u + 1, 11).setValue(payload.status || "Menunggu Tes");
+          return ContentService
+            .createTextOutput(JSON.stringify({ status: "success", message: "Status seleksi diperbarui." }))
+            .setMimeType(ContentService.MimeType.JSON);
+        }
+      }
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "error", message: "Data tidak ditemukan." }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var currentDivCount = 0;
+    for (var i = 1; i &lt; rows.length; i++) {
+      var existingNama = String(rows[i][3]).trim().toLowerCase();
+      var existingKelas = String(rows[i][4]).trim().toLowerCase();
+      if (existingNama === String(payload.nama).trim().toLowerCase() &amp;&amp; existingKelas === String(payload.kelas).trim().toLowerCase()) {
+        return ContentService
+          .createTextOutput(JSON.stringify({ status: "error", message: "Siswa sudah terdaftar." }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      if (String(rows[i][7]).trim() === String(payload.divisiUtama).trim()) {
+        currentDivCount++;
+      }
+    }
+
+    if (payload.maxQuota &amp;&amp; currentDivCount &gt;= Number(payload.maxQuota)) {
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          status: "error",
+          message: "Kuota divisi " + payload.divisiUtama + " sudah penuh."
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    sheet.appendRow([
+      new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+      payload.regNumber,
+      payload.nis ? "'" + payload.nis : "-",
+      payload.nama,
+      payload.kelas,
+      payload.gender,
+      "'" + payload.whatsapp,
+      payload.divisiUtama,
+      payload.divisiCadangan || "-",
+      payload.catatan || "-",
+      payload.status || "Menunggu Tes",
+      payload.tinggiBadan || "-"
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-zinc-200 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-full bg-white border border-maroon-800 p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+                            <img src="logo-gema.png" alt="Logo GEMA" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full rounded-full bg-maroon-900 text-yellow-400 flex items-center justify-center"><i data-lucide="drum" class="w-4 h-4"></i></div>
+                        </div>
+                        <div>
+                            <span class="block font-black text-sm text-[#111115]">DRUMBAND GEMA</span>
+                            <span class="block text-[11px] font-semibold text-maroon-800">Gempita Swara Mu'allimien</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-zinc-500 leading-relaxed">Ekstrakurikuler Drumband Madrasah Mu'allimien Muhammadiyah Leuwiliang-Bogor. Membentuk karakter disiplin, solid, musikal, dan berprestasi.</p>
+                </div>
+                <div class="space-y-2 text-xs text-zinc-600">
+                    <h4 class="font-bold text-[#111115] uppercase tracking-wider">Sekretariat &amp; Jadwal Latihan</h4>
+                    <p class="flex items-start gap-2 leading-relaxed">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-maroon-800 shrink-0 mt-0.5"></i>
+                        <span>Jln. Raya Leuwiliang No.106 Lantai 2 Komplek Kelas 10 Madrasah Mu'allimien Muhammadiyah Leuwiliang-Bogor</span>
+                    </p>
+                    <p class="flex items-center gap-2 font-semibold text-[#111115]">
+                        <i data-lucide="clock" class="w-4 h-4 text-maroon-800 shrink-0"></i>
+                        <span>Hari Selasa, Pukul 15.30 - 17.00 WIB</span>
+                    </p>
+                </div>
+                <div class="space-y-2 text-xs text-zinc-600">
+                    <h4 class="font-bold text-[#111115] uppercase tracking-wider">Narahubung Pelatih / Panitia</h4>
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+                        <span>Ajril Mustaqim: <a href="https://wa.me/6285770504243" target="_blank" rel="noopener noreferrer" class="font-bold text-maroon-800 hover:underline">085770504243</a></span>
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3 font-semibold text-[#111115]">
+                        <button type="button" onclick="navigateTo('beranda')" class="hover:text-maroon-800 cursor-pointer">Beranda</button>
+                        <span>&bull;</span>
+                        <button type="button" onclick="navigateTo('divisi')" class="hover:text-maroon-800 cursor-pointer">Kuota Divisi</button>
+                        <span>&bull;</span>
+                        <button type="button" onclick="navigateTo('daftar')" class="hover:text-maroon-800 cursor-pointer">Daftar</button>
+                        <span>&bull;</span>
+                        <button type="button" onclick="navigateTo('status')" class="hover:text-maroon-800 cursor-pointer">Cek Status</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-zinc-100 mt-8 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+                <p>&copy; 2026 Drumband GEMA - Gempita Swara Mu'allimien. Hak Cipta Dilindungi.</p>
+                <p>Madrasah Mu'allimien Muhammadiyah Leuwiliang-Bogor</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const DEFAULT_DIVISIONS = [
+            { id: "Snare", name: "Snare", icon: "drum", quota: 6, desc: "Pengatur tempo utama dan pola ritme tajam dengan teknik rudiment stik." },
+            { id: "Bellyra", name: "Bellyra", icon: "music", quota: 6, desc: "Pembawa melodi utama lagu menggunakan bilah logam bernada jernih." },
+            { id: "Tenor", name: "Tenor", icon: "disc", quota: 4, desc: "Perkusi bernada menengah yang menjembatani ketukan bass dan snare." },
+            { id: "Bass", name: "Bass", icon: "volume-2", quota: 5, desc: "Penjaga denyut nadi barisan dengan dentuman nada rendah yang harmonis." },
+            { id: "Color Guard", name: "Color Guard", icon: "flag", quota: 8, desc: "Penari visual pasukan dengan koreografi bendera dan ekspresi lapangan." },
+            { id: "Cymbal", name: "Cymbal", icon: "sparkles", quota: 4, desc: "Pemberi aksen kilau simbal logam pada puncak aransemen musik." },
+            { id: "Mayoret", name: "Mayoret", icon: "wand-2", quota: 2, desc: "Pemimpin atraksi barisan depan dengan tongkat baton dan wibawa pasukan." },
+            { id: "Quarto", name: "Quarto", icon: "layout-grid", quota: 2, desc: "Rangkaian empat drum tom multi-nada untuk transisi melodi ritmis." },
+            { id: "Trio", name: "Trio", icon: "columns-3", quota: 3, desc: "Formasi tiga drum tom bernada bertingkat untuk barisan tengah." },
+            { id: "Gitapati", name: "Gitapati", icon: "crown", quota: 1, desc: "Komandan tertinggi lapangan pemberi aba-aba formasi dan tempo lagu." }
+        ];
+
+        const STORAGE_QUOTAS = "drumband_gema_quotas_v1";
+        const STORAGE_APPLICANTS = "drumband_gema_applicants_v1";
+        const STORAGE_GSHEET_URL = "drumband_gema_gsheet_url_v1";
+        const STORAGE_REG_PIN = "drumband_gema_reg_pin_v1";
+        const STORAGE_REG_OPEN = "drumband_gema_reg_open_v1";
+        const SESSION_REG_UNLOCKED = "drumband_gema_reg_unlocked_v1";
+
+        const DEFAULT_GSHEET_URL = "https://script.google.com/macros/s/AKfycbwX6abPR8dfZcwtidQ4PYUV9EY0TqRVyHmdSCY2bTEWxOm6WBhpoAhjsKNQ2OeI4ohr/exec";
+        const DEFAULT_REG_PIN = "GEMA2027";
+        const COACH_PIN = "M3106UNIK";
+
+        let divisions = [];
+        let applicants = [];
+        let gsheetUrl = localStorage.getItem(STORAGE_GSHEET_URL) || DEFAULT_GSHEET_URL;
+        let currentRegPin = (localStorage.getItem(STORAGE_REG_PIN) || DEFAULT_REG_PIN).toUpperCase();
+        let isRegistrationOpen = localStorage.getItem(STORAGE_REG_OPEN) !== "false";
+        let isRegistrationUnlocked = sessionStorage.getItem(SESSION_REG_UNLOCKED) === "true";
+        let pendingSelectedDivision = "";
+        let isCoachAuthenticated = false;
+        let currentPage = "beranda";
+
+        function getInputValue(id) {
+            const el = document.getElementById(id);
+            return el ? el.value : "";
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            loadStateFromStorage();
+            setupFormsAndListeners();
+            renderAllViews();
+            navigateTo("beranda");
+            if (window.lucide) lucide.createIcons();
+            syncFromGoogleSheet(true);
+        });
+
+        function loadStateFromStorage() {
+            const savedQuotas = localStorage.getItem(STORAGE_QUOTAS);
+            if (savedQuotas) {
+                try {
+                    const parsed = JSON.parse(savedQuotas);
+                    divisions = DEFAULT_DIVISIONS.map(function(div) {
+                        const val = parsed[div.id] !== undefined ? Number(parsed[div.id]) : div.quota;
+                        return Object.assign({}, div, { quota: val });
+                    });
+                } catch (e) {
+                    divisions = JSON.parse(JSON.stringify(DEFAULT_DIVISIONS));
+                }
+            } else {
+                divisions = JSON.parse(JSON.stringify(DEFAULT_DIVISIONS));
+            }
+
+            const savedApplicants = localStorage.getItem(STORAGE_APPLICANTS);
+            if (savedApplicants) {
+                try {
+                    applicants = JSON.parse(savedApplicants);
+                } catch (e) {
+                    applicants = [];
+                }
+            } else {
+                applicants = [];
+            }
+
+            const urlInput = document.getElementById("gsheetUrlInput");
+            if (urlInput) {
+                urlInput.value = gsheetUrl;
+            }
+        }
+
+        function saveApplicantsToStorage() {
+            localStorage.setItem(STORAGE_APPLICANTS, JSON.stringify(applicants));
+        }
+
+        function saveQuotasToStorage() {
+            const map = {};
+            divisions.forEach(function(d) {
+                map[d.id] = d.quota;
+            });
+            localStorage.setItem(STORAGE_QUOTAS, JSON.stringify(map));
+        }
+
+        function getFilledCount(divisionId) {
+            return applicants.filter(function(a) {
+                return a.divisiUtama === divisionId;
+            }).length;
+        }
+
+        function getDivisionStats(divisionId) {
+            const div = divisions.find(function(d) {
+                return d.id === divisionId;
+            });
+            const max = div ? div.quota : 0;
+            const filled = getFilledCount(divisionId);
+            const remaining = Math.max(0, max - filled);
+            const isFull = filled >= max;
+            return { max: max, filled: filled, remaining: remaining, isFull: isFull };
+        }
+
+        function navigateTo(pageId) {
+            currentPage = pageId;
+            document.querySelectorAll(".page-section").forEach(function(sec) {
+                sec.classList.add("hidden");
+            });
+            const target = document.getElementById("page-" + pageId);
+            if (target) {
+                target.classList.remove("hidden");
+            }
+
+            document.querySelectorAll(".nav-link").forEach(function(btn) {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add("bg-maroon-800", "text-white");
+                    btn.classList.remove("text-zinc-700", "hover:bg-zinc-100");
+                } else {
+                    btn.classList.remove("bg-maroon-800", "text-white");
+                    btn.classList.add("text-zinc-700", "hover:bg-zinc-100");
+                }
+            });
+
+            document.querySelectorAll(".mobile-nav-link").forEach(function(btn) {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add("bg-maroon-800", "text-white");
+                    btn.classList.remove("text-zinc-700", "hover:bg-zinc-100");
+                } else {
+                    btn.classList.remove("bg-maroon-800", "text-white");
+                    btn.classList.add("text-zinc-700", "hover:bg-zinc-100");
+                }
+            });
+
+            const mobileMenu = document.getElementById("mobileMenu");
+            if (mobileMenu) mobileMenu.classList.add("hidden");
+            renderAllViews();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById("mobileMenu");
+            if (mobileMenu) mobileMenu.classList.toggle("hidden");
+        }
+
+        function selectDivisionAndRegister(divisionId) {
+            const stats = getDivisionStats(divisionId);
+            if (stats.isFull) {
+                showToast("Maaf, kuota divisi " + divisionId + " sudah penuh.", "error");
+                return;
+            }
+            pendingSelectedDivision = divisionId;
+            navigateTo("daftar");
+            if (isRegistrationUnlocked && isRegistrationOpen) {
+                applyPendingDivisionSelection();
+            }
+        }
+
+        function applyPendingDivisionSelection() {
+            if (!pendingSelectedDivision) return;
+            const stats = getDivisionStats(pendingSelectedDivision);
+            if (!stats.isFull) {
+                const selectEl = document.getElementById("selectDivisiUtama");
+                if (selectEl) selectEl.value = pendingSelectedDivision;
+                highlightSelectedQuickPick(pendingSelectedDivision);
+                renderBackupDivisionOptions(pendingSelectedDivision);
+            }
+            pendingSelectedDivision = "";
+        }
+
+        function updateRegistrationGateUI() {
+            const pinGate = document.getElementById("registrationPinGate");
+            const formCard = document.getElementById("registrationFormCard");
+            const receiptCard = document.getElementById("registrationSuccessCard");
+            const closedNotice = document.getElementById("regClosedNotice");
+            const gateForm = document.getElementById("regPinGateForm");
+            const pendingBadge = document.getElementById("pendingDivBadge");
+            const pendingName = document.getElementById("pendingDivName");
+
+            if (!pinGate || !formCard) return;
+
+            if (!isRegistrationOpen) {
+                isRegistrationUnlocked = false;
+                sessionStorage.removeItem(SESSION_REG_UNLOCKED);
+                pinGate.classList.remove("hidden");
+                formCard.classList.add("hidden");
+                if (receiptCard) receiptCard.classList.add("hidden");
+                if (closedNotice) closedNotice.classList.remove("hidden");
+                if (gateForm) gateForm.classList.add("hidden");
+                return;
+            }
+
+            if (closedNotice) closedNotice.classList.add("hidden");
+            if (gateForm) gateForm.classList.remove("hidden");
+
+            if (pendingSelectedDivision && pendingBadge && pendingName) {
+                pendingBadge.classList.remove("hidden");
+                pendingName.textContent = pendingSelectedDivision;
+            } else if (pendingBadge) {
+                pendingBadge.classList.add("hidden");
+            }
+
+            if (isRegistrationUnlocked) {
+                pinGate.classList.add("hidden");
+                if (receiptCard && !receiptCard.classList.contains("hidden")) {
+                    formCard.classList.add("hidden");
+                } else {
+                    formCard.classList.remove("hidden");
+                }
+            } else {
+                pinGate.classList.remove("hidden");
+                formCard.classList.add("hidden");
+                if (receiptCard) receiptCard.classList.add("hidden");
+            }
+        }
+
+        function lockRegistrationForm() {
+            isRegistrationUnlocked = false;
+            sessionStorage.removeItem(SESSION_REG_UNLOCKED);
+            const pinInput = document.getElementById("regPinInput");
+            if (pinInput) pinInput.value = "";
+            updateRegistrationGateUI();
+            if (window.lucide) lucide.createIcons();
+            showToast("Formulir pendaftaran dikunci kembali.");
+        }
+
+        function toggleRegPinVisibility() {
+            const input = document.getElementById("regPinInput");
+            const icon = document.getElementById("regPinEyeIcon");
+            if (!input || !icon) return;
+            if (input.type === "password") {
+                input.type = "text";
+                icon.setAttribute("data-lucide", "eye-off");
+            } else {
+                input.type = "password";
+                icon.setAttribute("data-lucide", "eye");
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderAllViews() {
+            updateSyncStatusUI();
+            renderHomeStats();
+            renderDivisionsPage();
+            renderRegistrationDivisionOptions();
+            updateRegistrationGateUI();
+            if (isCoachAuthenticated) {
+                renderCoachPinSettings();
+                renderCoachQuotaConfig();
+                renderCoachApplicantsTable();
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function updateSyncStatusUI() {
+            const isConnected = gsheetUrl && gsheetUrl.startsWith("https://script.google.com/");
+            const heroText = document.getElementById("heroSyncText");
+            const gsheetBadge = document.getElementById("gsheetTabBadge");
+            if (isConnected) {
+                if (heroText) heroText.textContent = "Terhubung Google Sheets (Live)";
+                if (gsheetBadge) {
+                    gsheetBadge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto";
+                    gsheetBadge.textContent = "Terhubung ke Google Sheets";
+                }
+            } else {
+                if (heroText) heroText.textContent = "Mode Penyimpanan Lokal";
+                if (gsheetBadge) {
+                    gsheetBadge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800 self-start sm:self-auto";
+                    gsheetBadge.textContent = "Mode Penyimpanan Lokal";
+                }
+            }
+        }
+
+        function renderHomeStats() {
+            const totalApplicants = applicants.length;
+            let totalCapacity = 0;
+            let totalRemaining = 0;
+            divisions.forEach(function(div) {
+                const stats = getDivisionStats(div.id);
+                totalCapacity += stats.max;
+                totalRemaining += stats.remaining;
+            });
+            const elTotal = document.getElementById("statTotalApplicants");
+            const elRem = document.getElementById("statRemainingSlots");
+            const elCap = document.getElementById("statTotalCapacity");
+            if (elTotal) elTotal.textContent = totalApplicants;
+            if (elRem) elRem.textContent = totalRemaining;
+            if (elCap) elCap.textContent = "/ " + totalCapacity + " Slot";
+        }
+
+        function toggleFaq(index) {
+            const contents = document.querySelectorAll(".faq-content");
+            const icons = document.querySelectorAll(".faq-icon");
+            contents.forEach(function(el, idx) {
+                if (idx === index) {
+                    el.classList.toggle("hidden");
+                    if (icons[idx]) icons[idx].classList.toggle("rotate-180");
+                } else {
+                    el.classList.add("hidden");
+                    if (icons[idx]) icons[idx].classList.remove("rotate-180");
+                }
+            });
+        }
+
+        function renderDivisionsPage() {
+            const grid = document.getElementById("divisionsGrid");
+            if (!grid) return;
+
+            grid.innerHTML = divisions.map(function(div) {
+                const stats = getDivisionStats(div.id);
+                const percent = stats.max > 0 ? Math.min(100, Math.round((stats.filled / stats.max) * 100)) : 100;
+                const badgeHtml = stats.isFull
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-maroon-800/10 text-maroon-800 border border-maroon-800/30"><i data-lucide="lock" class="w-3 h-3"></i> Kuota Penuh</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Tersedia ${stats.remaining} Slot</span>`;
+                const barColor = stats.isFull ? "bg-maroon-800" : (percent >= 75 ? "bg-yellow-500" : "bg-emerald-600");
+                const btnHtml = stats.isFull
+                    ? `<button type="button" disabled class="w-full py-3 px-4 rounded-xl bg-zinc-100 text-zinc-400 border border-zinc-200 font-bold text-xs sm:text-sm cursor-not-allowed flex items-center justify-center gap-2"><i data-lucide="ban" class="w-4 h-4"></i><span>Kuota Terpenuhi (Terkunci)</span></button>`
+                    : `<button type="button" onclick="selectDivisionAndRegister('${div.id}')" class="w-full py-3 px-4 rounded-xl bg-[#111115] hover:bg-maroon-800 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"><span>Pilih Minat Divisi Ini</span><i data-lucide="arrow-right" class="w-4 h-4 text-yellow-400"></i></button>`;
+
+                return `
+                    <div class="bg-white border ${stats.isFull ? 'border-zinc-200/80 opacity-90' : 'border-zinc-200'} rounded-2xl p-6 flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div class="w-11 h-11 rounded-xl ${stats.isFull ? 'bg-zinc-100 text-zinc-400' : 'bg-maroon-900 text-yellow-400'} flex items-center justify-center shrink-0">
+                                    <i data-lucide="${div.icon}" class="w-5 h-5"></i>
+                                </div>
+                                ${badgeHtml}
+                            </div>
+                            <h3 class="text-lg font-extrabold text-[#111115]">${div.name}</h3>
+                            <p class="text-xs sm:text-sm text-zinc-600 mt-1.5 leading-relaxed">${div.desc}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-100 space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                    <span class="text-zinc-500">Terisi</span>
+                                    <span class="${stats.isFull ? 'text-maroon-800 font-bold' : 'text-[#111115]'}">${stats.filled} / ${stats.max} Peserta</span>
+                                </div>
+                                <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+                                    <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${percent}%"></div>
+                                </div>
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderRegistrationDivisionOptions() {
+            const selectUtama = document.getElementById("selectDivisiUtama");
+            const quickPickGrid = document.getElementById("quickPickGrid");
+            const pill = document.getElementById("formRemainingPill");
+            if (!selectUtama || !quickPickGrid) return;
+
+            const previousUtama = selectUtama.value;
+            let totalRemaining = 0;
+            divisions.forEach(function(d) {
+                totalRemaining += getDivisionStats(d.id).remaining;
+            });
+            if (pill) {
+                pill.textContent = totalRemaining > 0 ? `Sisa Kuota Total: ${totalRemaining} Slot` : "Seluruh Kuota Penuh";
+            }
+
+            quickPickGrid.innerHTML = divisions.map(function(div) {
+                const stats = getDivisionStats(div.id);
+                if (stats.isFull) {
+                    return `
+                        <button type="button" disabled title="Kuota ${div.name} sudah penuh" class="p-2.5 rounded-xl border border-zinc-200 bg-zinc-100/80 text-zinc-400 text-left cursor-not-allowed opacity-75">
+                            <div class="flex items-center justify-between text-[11px] font-bold">
+                                <span class="truncate">${div.name}</span>
+                                <i data-lucide="lock" class="w-3 h-3 text-maroon-800 shrink-0"></i>
+                            </div>
+                            <div class="text-[10px] font-semibold text-maroon-800 mt-1">PENUH (${stats.filled}/${stats.max})</div>
+                        </button>
+                    `;
+                }
+                const isSelected = previousUtama === div.id;
+                return `
+                    <button type="button" data-quick-div="${div.id}" onclick="handleQuickPickClick('${div.id}')" class="quick-pick-btn p-2.5 rounded-xl border ${isSelected ? 'border-maroon-800 bg-maroon-800 text-white' : 'border-zinc-200 bg-white hover:border-maroon-800 text-[#111115]'} text-left transition-all cursor-pointer">
+                        <div class="flex items-center justify-between text-[11px] font-bold">
+                            <span class="truncate">${div.name}</span>
+                        </div>
+                        <div class="text-[10px] font-semibold ${isSelected ? 'text-yellow-300' : 'text-emerald-700'} mt-1">Sisa ${stats.remaining} (${stats.filled}/${stats.max})</div>
+                    </button>
+                `;
+            }).join("");
+
+            let utamaOptions = `<option value="" disabled ${!previousUtama ? 'selected' : ''}>-- Pilih Minat Divisi Utama yang Tersedia --</option>`;
+            divisions.forEach(function(div) {
+                const stats = getDivisionStats(div.id);
+                if (stats.isFull) {
+                    utamaOptions += `<option value="${div.id}" disabled>${div.name} - [KUOTA PENUH - TERKUNCI] (${stats.filled}/${stats.max})</option>`;
+                } else {
+                    const selectedAttr = previousUtama === div.id ? "selected" : "";
+                    utamaOptions += `<option value="${div.id}" ${selectedAttr}>${div.name} (Tersedia ${stats.remaining} dari ${stats.max} slot)</option>`;
+                }
+            });
+            selectUtama.innerHTML = utamaOptions;
+            renderBackupDivisionOptions(previousUtama);
+        }
+
+        function renderBackupDivisionOptions(selectedMainDivision) {
+            const selectCadangan = document.getElementById("selectDivisiCadangan");
+            if (!selectCadangan) return;
+
+            const previousCadangan = selectCadangan.value === selectedMainDivision ? "" : selectCadangan.value;
+            let cadanganOptions = `<option value="">-- Tidak Memilih Cadangan (Opsional) --</option>`;
+            divisions.forEach(function(div) {
+                const stats = getDivisionStats(div.id);
+                const isSameAsMain = selectedMainDivision && div.id === selectedMainDivision;
+                const selectedAttr = (!isSameAsMain && previousCadangan === div.id) ? "selected" : "";
+                const disabledAttr = isSameAsMain ? "disabled" : "";
+                const labelSuffix = isSameAsMain ? "(Sudah dipilih sebagai Divisi Utama)" : (stats.isFull ? "(Saat ini penuh)" : `(Sisa ${stats.remaining} slot)`);
+                cadanganOptions += `<option value="${div.id}" ${disabledAttr} ${selectedAttr}>${div.name} ${labelSuffix}</option>`;
+            });
+            selectCadangan.innerHTML = cadanganOptions;
+        }
+
+        function handleQuickPickClick(divisionId) {
+            const stats = getDivisionStats(divisionId);
+            if (stats.isFull) return;
+            const selectUtama = document.getElementById("selectDivisiUtama");
+            if (selectUtama) selectUtama.value = divisionId;
+            highlightSelectedQuickPick(divisionId);
+            renderBackupDivisionOptions(divisionId);
+        }
+
+        function highlightSelectedQuickPick(divisionId) {
+            document.querySelectorAll(".quick-pick-btn").forEach(function(btn) {
+                const id = btn.dataset.quickDiv;
+                const subText = btn.querySelector("div:last-child");
+                if (id === divisionId) {
+                    btn.className = "quick-pick-btn p-2.5 rounded-xl border border-maroon-800 bg-maroon-800 text-white text-left transition-all cursor-pointer";
+                    if (subText) subText.className = "text-[10px] font-semibold text-yellow-300 mt-1";
+                } else {
+                    btn.className = "quick-pick-btn p-2.5 rounded-xl border border-zinc-200 bg-white hover:border-maroon-800 text-[#111115] text-left transition-all cursor-pointer";
+                    if (subText) subText.className = "text-[10px] font-semibold text-emerald-700 mt-1";
+                }
+            });
+        }
+
+        function setupFormsAndListeners() {
+            const regPinGateForm = document.getElementById("regPinGateForm");
+            if (regPinGateForm) {
+                regPinGateForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    const errEl = document.getElementById("regPinError");
+                    if (!isRegistrationOpen) {
+                        updateRegistrationGateUI();
+                        return;
+                    }
+                    const enteredPin = getInputValue("regPinInput").trim().toUpperCase();
+                    if (enteredPin === currentRegPin) {
+                        if (errEl) errEl.classList.add("hidden");
+                        isRegistrationUnlocked = true;
+                        sessionStorage.setItem(SESSION_REG_UNLOCKED, "true");
+                        updateRegistrationGateUI();
+                        resetFormForAnother(false);
+                        applyPendingDivisionSelection();
+                        if (window.lucide) lucide.createIcons();
+                        showToast("Akses diterima! Silakan isi formulir pendaftaran.");
+                    } else {
+                        if (errEl) errEl.classList.remove("hidden");
+                    }
+                });
+            }
+
+            const selectDivisiUtama = document.getElementById("selectDivisiUtama");
+            if (selectDivisiUtama) {
+                selectDivisiUtama.addEventListener("change", function(e) {
+                    const chosen = e.target.value;
+                    highlightSelectedQuickPick(chosen);
+                    renderBackupDivisionOptions(chosen);
+                });
+            }
+
+            const inputWhatsapp = document.getElementById("inputWhatsapp");
+            if (inputWhatsapp) {
+                inputWhatsapp.addEventListener("input", function(e) {
+                    e.target.value = e.target.value.replace(/[^0-9]/g, "");
+                });
+            }
+
+            const regForm = document.getElementById("registrationForm");
+            if (regForm) {
+                regForm.addEventListener("submit", handleRegistrationSubmit);
+            }
+
+            const statusForm = document.getElementById("statusSearchForm");
+            if (statusForm) {
+                statusForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    performStatusSearch(getInputValue("statusSearchInput"));
+                });
+            }
+
+            const coachForm = document.getElementById("coachLoginForm");
+            if (coachForm) {
+                coachForm.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    const pin = getInputValue("coachPinInput").trim();
+                    if (pin === COACH_PIN) {
+                        isCoachAuthenticated = true;
+                        document.getElementById("coachPinError").classList.add("hidden");
+                        document.getElementById("coachLoginBox").classList.add("hidden");
+                        document.getElementById("coachDashboard").classList.remove("hidden");
+                        switchCoachTab("quota");
+                        renderCoachPinSettings();
+                        renderCoachQuotaConfig();
+                        renderCoachApplicantsTable();
+                        if (window.lucide) lucide.createIcons();
+                    } else {
+                        document.getElementById("coachPinError").classList.remove("hidden");
+                    }
+                });
+            }
+        }
+
+        function togglePinVisibility() {
+            const input = document.getElementById("coachPinInput");
+            const icon = document.getElementById("pinEyeIcon");
+            if (!input || !icon) return;
+            if (input.type === "password") {
+                input.type = "text";
+                icon.setAttribute("data-lucide", "eye-off");
+            } else {
+                input.type = "password";
+                icon.setAttribute("data-lucide", "eye");
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function handleRegistrationSubmit(e) {
+            e.preventDefault();
+            hideFormAlert();
+            clearFormErrors();
+
+            if (!isRegistrationOpen || !isRegistrationUnlocked) {
+                updateRegistrationGateUI();
+                return;
+            }
+
+            const nama = getInputValue("inputNama").trim();
+            const kelas = getInputValue("inputKelas").trim().toUpperCase();
+            const whatsapp = getInputValue("inputWhatsapp").trim();
+            const genderEl = document.querySelector('input[name="inputGender"]:checked');
+            const divisiUtama = getInputValue("selectDivisiUtama");
+            const divisiCadangan = getInputValue("selectDivisiCadangan");
+            const catatanRaw = getInputValue("inputCatatan").trim();
+            const izinEl = document.getElementById("inputIzin");
+            const izin = izinEl ? izinEl.checked : false;
+
+            let valid = true;
+            if (!nama) { showError("inputNama"); valid = false; }
+            if (!kelas) { showError("inputKelas"); valid = false; }
+            if (!whatsapp || whatsapp.length < 9) { showError("inputWhatsapp"); valid = false; }
+            if (!genderEl) {
+                const gErr = document.getElementById("err-inputGender");
+                if (gErr) gErr.classList.remove("hidden");
+                valid = false;
+            }
+            if (!divisiUtama) { showError("selectDivisiUtama"); valid = false; }
+            if (!izin) {
+                const iErr = document.getElementById("err-inputIzin");
+                if (iErr) iErr.classList.remove("hidden");
+                valid = false;
+            }
+
+            if (!valid) {
+                showFormAlert("Mohon lengkapi semua kolom wajib yang bertanda merah.", "error");
+                return;
+            }
+            if (divisiCadangan && divisiCadangan === divisiUtama) {
+                showFormAlert("Divisi cadangan tidak boleh sama dengan minat divisi utama.", "error");
+                return;
+            }
+
+            const duplicateStudent = applicants.find(function(a) {
+                return String(a.nama || "").trim().toLowerCase() === nama.toLowerCase() &&
+                       String(a.kelas || "").trim().toLowerCase() === kelas.toLowerCase();
+            });
+            if (duplicateStudent) {
+                showFormAlert(`Siswa atas nama ${duplicateStudent.nama} (${duplicateStudent.kelas}) sudah terdaftar dengan nomor ${duplicateStudent.regNumber}.`, "error");
+                return;
+            }
+
+            const stats = getDivisionStats(divisiUtama);
+            if (stats.isFull) {
+                renderRegistrationDivisionOptions();
+                showFormAlert(`Mohon maaf, kuota untuk divisi ${divisiUtama} baru saja terpenuhi (${stats.filled}/${stats.max}). Silakan pilih divisi lain.`, "error");
+                return;
+            }
+
+            const nextNum = 1001 + applicants.length;
+            let regNumber = `REG-${nextNum}`;
+            while (applicants.some(function(a) { return a.regNumber === regNumber; })) {
+                regNumber = `REG-${Math.floor(1000 + Math.random() * 9000)}`;
+            }
+
+            const catatanFinal = catatanRaw || "-";
+
+            const newApplicant = {
+                regNumber: regNumber,
+                noPendaftaran: regNumber,
+                nis: "-",
+                nama: nama,
+                kelas: kelas,
+                gender: genderEl.value,
+                whatsapp: whatsapp,
+                tinggiBadan: "-",
+                divisi: divisiUtama,
+                divisiUtama: divisiUtama,
+                divisiCadangan: divisiCadangan || "-",
+                catatan: catatanFinal,
+                pengalaman: catatanFinal,
+                status: "Menunggu Tes"
+            };
+
+            const btnSubmit = document.getElementById("btnSubmitForm");
+            const btnText = document.getElementById("btnSubmitText");
+            if (btnSubmit) btnSubmit.disabled = true;
+            if (btnText) btnText.textContent = "Memproses Pendaftaran...";
+
+            const isLive = gsheetUrl && gsheetUrl.startsWith("https://script.google.com/");
+            try {
+                if (isLive) {
+                    const postPayload = Object.assign({}, newApplicant, {
+                        action: "create",
+                        maxQuota: stats.max
+                    });
+                    await fetch(gsheetUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(postPayload)
+                    });
+                } else {
+                    await new Promise(function(r) { setTimeout(r, 400); });
+                }
+                applicants.push(newApplicant);
+                saveApplicantsToStorage();
+                renderAllViews();
+                showRegistrationReceipt(newApplicant, isLive);
+            } catch (err) {
+                console.error(err);
+                showFormAlert("Gagal terhubung ke server. Periksa koneksi internet Anda dan coba lagi.", "error");
+            } finally {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnText) btnText.textContent = "Kirim Formulir Pendaftaran";
+            }
+        }
+
+        function showRegistrationReceipt(data, isLive) {
+            const formCard = document.getElementById("registrationFormCard");
+            const receiptCard = document.getElementById("registrationSuccessCard");
+            if (formCard) formCard.classList.add("hidden");
+            if (receiptCard) receiptCard.classList.remove("hidden");
+
+            document.getElementById("receiptRegNumber").textContent = data.regNumber;
+            document.getElementById("receiptNama").textContent = data.nama;
+            document.getElementById("receiptNisKelas").textContent = `${data.kelas} / ${data.gender}`;
+            document.getElementById("receiptDivisi").textContent = data.divisiUtama;
+            document.getElementById("receiptCadangan").textContent = data.divisiCadangan || "-";
+
+            const badge = document.getElementById("receiptSyncBadge");
+            if (badge) {
+                if (isLive) {
+                    badge.className = "inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800";
+                    badge.textContent = "Terkirim ke Google Sheets Panitia";
+                } else {
+                    badge.className = "inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-yellow-100 text-yellow-800";
+                    badge.textContent = "Tersimpan di Penyimpanan Lokal";
+                }
+            }
+
+            const btnCheck = document.getElementById("btnGoToCheckStatus");
+            if (btnCheck) {
+                btnCheck.onclick = function() {
+                    navigateTo("status");
+                    quickSearchStatus(data.regNumber);
+                };
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetFormForAnother(scroll) {
+            if (scroll === undefined) scroll = true;
+            const form = document.getElementById("registrationForm");
+            if (form) form.reset();
+            clearFormErrors();
+            hideFormAlert();
+            renderRegistrationDivisionOptions();
+            const succ = document.getElementById("registrationSuccessCard");
+            const card = document.getElementById("registrationFormCard");
+            if (succ) succ.classList.add("hidden");
+            if (isRegistrationUnlocked && isRegistrationOpen && card) {
+                card.classList.remove("hidden");
+            }
+            if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showError(id) {
+            const el = document.getElementById(id);
+            const err = document.getElementById(`err-${id}`);
+            if (el) el.classList.add("border-red-500");
+            if (err) err.classList.remove("hidden");
+        }
+
+        function clearFormErrors() {
+            const ids = ["inputNama", "inputKelas", "inputWhatsapp", "selectDivisiUtama"];
+            ids.forEach(function(id) {
+                const el = document.getElementById(id);
+                const err = document.getElementById(`err-${id}`);
+                if (el) el.classList.remove("border-red-500");
+                if (err) err.classList.add("hidden");
+            });
+            const gErr = document.getElementById("err-inputGender");
+            const iErr = document.getElementById("err-inputIzin");
+            if (gErr) gErr.classList.add("hidden");
+            if (iErr) iErr.classList.add("hidden");
+        }
+
+        function showFormAlert(msg, type) {
+            const box = document.getElementById("formAlert");
+            const txt = document.getElementById("formAlertText");
+            if (!box || !txt) return;
+            const style = type === "error"
+                ? "bg-red-50 border-red-200 text-red-800"
+                : "bg-emerald-50 border-emerald-200 text-emerald-800";
+            box.className = `p-4 rounded-xl border text-xs sm:text-sm flex items-start gap-3 ${style}`;
+            txt.textContent = msg;
+            box.classList.remove("hidden");
+            box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function hideFormAlert() {
+            const box = document.getElementById("formAlert");
+            if (box) box.classList.add("hidden");
+        }
+
+        function quickSearchStatus(query) {
+            const input = document.getElementById("statusSearchInput");
+            if (input) input.value = query;
+            performStatusSearch(query);
+        }
+
+        function performStatusSearch(rawQuery) {
+            const q = rawQuery.trim().toUpperCase();
+            const resultArea = document.getElementById("statusResultArea");
+            if (!resultArea) return;
+            resultArea.classList.remove("hidden");
+
+            const found = applicants.find(function(a) {
+                const regMatch = String(a.regNumber || "").toUpperCase() === q;
+                const nisMatch = a.nis && a.nis !== "-" && String(a.nis).toUpperCase() === q;
+                const nameMatch = q.length >= 3 && String(a.nama || "").toUpperCase().includes(q);
+                return regMatch || nisMatch || nameMatch;
+            });
+
+            if (!found) {
+                resultArea.innerHTML = `
+                    <div class="bg-white border border-red-200 rounded-2xl p-6 text-center space-y-2">
+                        <div class="w-11 h-11 rounded-xl bg-red-50 text-maroon-800 flex items-center justify-center mx-auto">
+                            <i data-lucide="search-x" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-base text-[#111115]">Data Tidak Ditemukan</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600">
+                            Nomor Registrasi atau Nama <strong class="font-mono">${escapeHtml(q)}</strong> belum terdaftar di sistem Drumband GEMA.
+                        </p>
+                    </div>
+                `;
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            let badgeStyle = "bg-yellow-100 text-yellow-900 border-yellow-300";
+            let statusDesc = "Data pendaftaran Anda telah diterima. Silakan mengikuti latihan rutin hari Selasa pukul 15.30-17.00 WIB.";
+            if (found.status === "Lulus Seleksi") {
+                badgeStyle = "bg-emerald-100 text-emerald-800 border-emerald-200";
+                statusDesc = "Selamat! Anda dinyatakan resmi diterima sebagai anggota Drumband Gempita Swara Mu'allimien.";
+            } else if (found.status === "Cadangan") {
+                badgeStyle = "bg-zinc-200 text-zinc-800 border-zinc-300";
+                statusDesc = "Anda masuk dalam daftar cadangan aktif dan akan dihubungi pelatih untuk penyesuaian formasi.";
+            }
+
+            resultArea.innerHTML = `
+                <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-xs">
+                    <div class="bg-gradient-to-r from-[#111115] to-maroon-900 text-white px-6 py-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-zinc-300 font-semibold">Nomor Pendaftaran</span>
+                            <div class="text-lg font-extrabold font-mono text-yellow-400">${escapeHtml(found.regNumber)}</div>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${badgeStyle}">${escapeHtml(found.status)}</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                                <span class="text-zinc-500 block text-xs">Nama Lengkap</span>
+                                <strong class="text-[#111115] text-sm sm:text-base mt-0.5 block">${escapeHtml(found.nama)}</strong>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                                <span class="text-zinc-500 block text-xs">Kelas / Jenis Kelamin</span>
+                                <strong class="text-[#111115] text-sm sm:text-base mt-0.5 block">${escapeHtml(found.kelas)} - ${escapeHtml(found.gender || "-")}</strong>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                                <span class="text-zinc-500 block text-xs">Minat Divisi Utama</span>
+                                <strong class="text-maroon-800 text-sm sm:text-base mt-0.5 block">${escapeHtml(found.divisiUtama)}</strong>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100">
+                                <span class="text-zinc-500 block text-xs">Divisi Cadangan</span>
+                                <strong class="text-[#111115] text-sm sm:text-base mt-0.5 block">${escapeHtml(found.divisiCadangan || "-")}</strong>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm text-zinc-700 leading-relaxed">
+                            <strong>Catatan Pelatih:</strong> ${statusDesc}
+                        </div>
+                    </div>
+                </div>
+            `;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function logoutCoach() {
+            isCoachAuthenticated = false;
+            document.getElementById("coachPinInput").value = "";
+            document.getElementById("coachDashboard").classList.add("hidden");
+            document.getElementById("coachLoginBox").classList.remove("hidden");
+        }
+
+        function switchCoachTab(tabName) {
+            document.querySelectorAll(".coach-tab-panel").forEach(function(p) {
+                p.classList.add("hidden");
+            });
+            const activePanel = document.getElementById(`coach-tab-${tabName}`);
+            if (activePanel) activePanel.classList.remove("hidden");
+            document.querySelectorAll(".coach-tab-btn").forEach(function(btn) {
+                if (btn.dataset.coachTab === tabName) {
+                    btn.className = "coach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer bg-maroon-800 text-white";
+                } else {
+                    btn.className = "coach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50";
+                }
+            });
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderCoachPinSettings() {
+            const pinInput = document.getElementById("coachRegPinInput");
+            const statusSelect = document.getElementById("coachRegStatusSelect");
+            const statusBadge = document.getElementById("regStatusBadgeCoach");
+            if (pinInput) pinInput.value = currentRegPin;
+            if (statusSelect) statusSelect.value = isRegistrationOpen ? "OPEN" : "CLOSED";
+            if (statusBadge) {
+                if (isRegistrationOpen) {
+                    statusBadge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto";
+                    statusBadge.textContent = "Status: Pendaftaran Dibuka";
+                } else {
+                    statusBadge.className = "px-3 py-1.5 rounded-full text-xs font-bold bg-red-100 text-red-800 self-start sm:self-auto";
+                    statusBadge.textContent = "Status: Pendaftaran Ditutup";
+                }
+            }
+        }
+
+        function copyRegPinToClipboard() {
+            const val = getInputValue("coachRegPinInput").trim().toUpperCase() || currentRegPin;
+            const textarea = document.createElement("textarea");
+            textarea.value = val;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast(`Kode PIN "${val}" disalin! Siap dibagikan ke grup siswa.`);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        async function saveRegistrationPinSettings() {
+            const newPin = getInputValue("coachRegPinInput").trim().toUpperCase();
+            const newStatus = getInputValue("coachRegStatusSelect");
+            if (!newPin || newPin.length < 4) {
+                showToast("Kode PIN minimal 4 karakter huruf/angka.", "error");
+                return;
+            }
+
+            currentRegPin = newPin;
+            isRegistrationOpen = newStatus === "OPEN";
+            localStorage.setItem(STORAGE_REG_PIN, currentRegPin);
+            localStorage.setItem(STORAGE_REG_OPEN, String(isRegistrationOpen));
+            renderCoachPinSettings();
+            updateRegistrationGateUI();
+
+            const isLive = gsheetUrl && gsheetUrl.startsWith("https://script.google.com/");
+            if (!isLive) {
+                showToast(`Pengaturan PIN "${currentRegPin}" disimpan secara lokal.`);
+                return;
+            }
+
+            showToast("Menyimpan pengaturan PIN War ke Google Sheets...");
+            try {
+                await fetch(gsheetUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "saveSettings",
+                        regPin: currentRegPin,
+                        regOpen: isRegistrationOpen
+                    })
+                });
+                showToast(`PIN Pendaftaran "${currentRegPin}" berhasil diperbarui.`);
+            } catch (err) {
+                console.error(err);
+                showToast("PIN disimpan di perangkat ini, namun gagal menyinkronkan ke Google Sheets.", "error");
+            }
+        }
+
+        function renderCoachQuotaConfig() {
+            const grid = document.getElementById("quotaConfigGrid");
+            if (!grid) return;
+
+            grid.innerHTML = divisions.map(function(div) {
+                const stats = getDivisionStats(div.id);
+                return `
+                    <div class="p-4 rounded-xl border ${stats.isFull ? 'border-maroon-800/40 bg-maroon-800/5' : 'border-zinc-200 bg-zinc-50/50'} space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-[#111115]">${div.name}</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${stats.isFull ? 'bg-maroon-800 text-white' : 'bg-emerald-100 text-emerald-800'}">${stats.isFull ? 'PENUH' : 'AKTIF'}</span>
+                        </div>
+                        <div class="text-xs text-zinc-500">Terisi saat ini: <strong class="text-[#111115]">${stats.filled} siswa</strong></div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-zinc-600 mb-1">Batas Maksimal:</label>
+                            <input type="number" min="0" max="50" data-quota-input="${div.id}" value="${div.quota}" class="w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm font-bold text-[#111115] focus:outline-none focus:border-maroon-800">
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function saveQuotaSettings() {
+            document.querySelectorAll("[data-quota-input]").forEach(function(input) {
+                const divId = input.dataset.quotaInput;
+                const val = Math.max(0, parseInt(input.value, 10) || 0);
+                const target = divisions.find(function(d) {
+                    return d.id === divId;
+                });
+                if (target) target.quota = val;
+            });
+            saveQuotasToStorage();
+            renderAllViews();
+            showToast("Pengaturan batas kuota 10 instrumen berhasil disimpan.");
+        }
+
+        function renderCoachApplicantsTable() {
+            const tbody = document.getElementById("coachApplicantsBody");
+            const filterSelect = document.getElementById("filterDivisionSelect");
+            if (!tbody || !filterSelect) return;
+
+            if (filterSelect.options.length === 1) {
+                divisions.forEach(function(d) {
+                    const opt = document.createElement("option");
+                    opt.value = d.id;
+                    opt.textContent = `Divisi: ${d.name}`;
+                    filterSelect.appendChild(opt);
+                });
+            }
+
+            const selectedFilter = filterSelect.value;
+            const filtered = selectedFilter === "ALL"
+                ? applicants
+                : applicants.filter(function(a) { return a.divisiUtama === selectedFilter; });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-zinc-400">Belum ada data pendaftar masuk pada kategori ini.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(function(a) {
+                const statusColor = a.status === "Lulus Seleksi"
+                    ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                    : (a.status === "Cadangan" ? "border-zinc-300 bg-zinc-100 text-zinc-800" : "border-amber-300 bg-amber-50 text-amber-900");
+                return `
+                    <tr class="hover:bg-zinc-50 transition-colors">
+                        <td class="py-2.5 px-3 border-r border-zinc-200 font-mono font-bold text-[#111115] whitespace-nowrap">${escapeHtml(a.regNumber)}</td>
+                        <td class="py-2.5 px-3 border-r border-zinc-200 font-semibold text-[#111115] whitespace-nowrap">${escapeHtml(a.nama)}</td>
+                        <td class="py-2.5 px-3 border-r border-zinc-200 whitespace-nowrap">${escapeHtml(a.kelas)}</td>
+                        <td class="py-2.5 px-3 border-r border-zinc-200 whitespace-nowrap">${escapeHtml(a.gender || "-")}</td>
+                        <td class="py-2.5 px-3 border-r border-zinc-200 font-mono whitespace-nowrap">${escapeHtml(a.whatsapp)}</td>
+                        <td class="py-2.5 px-3 border-r border-zinc-200 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-maroon-900/10 font-bold text-maroon-800">${escapeHtml(a.divisiUtama)}</span></td>
+                        <td class="py-2.5 px-3 border-r border-zinc-200 text-zinc-500 whitespace-nowrap">${escapeHtml(a.divisiCadangan)}</td>
+                        <td class="py-2.5 px-3 border-r border-zinc-200 whitespace-nowrap">
+                            <select onchange="updateApplicantStatus('${a.regNumber}', this.value)" class="px-2.5 py-1 rounded-lg border text-xs font-bold focus:outline-none ${statusColor}">
+                                <option value="Menunggu Tes" ${a.status === 'Menunggu Tes' ? 'selected' : ''}>Menunggu Tes</option>
+                                <option value="Lulus Seleksi" ${a.status === 'Lulus Seleksi' ? 'selected' : ''}>Lulus Seleksi</option>
+                                <option value="Cadangan" ${a.status === 'Cadangan' ? 'selected' : ''}>Cadangan</option>
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                            <button type="button" onclick="deleteApplicant('${a.regNumber}')" title="Hapus Permanen dari Google Sheets" class="p-1.5 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function updateApplicantStatus(regNumber, newStatus) {
+            const target = applicants.find(function(a) {
+                return a.regNumber === regNumber;
+            });
+            if (!target) return;
+
+            target.status = newStatus;
+            saveApplicantsToStorage();
+            renderCoachApplicantsTable();
+
+            const isLive = gsheetUrl && gsheetUrl.startsWith("https://script.google.com/");
+            if (!isLive) {
+                showToast(`Status ${target.nama} diubah menjadi "${newStatus}" (Mode Lokal).`);
+                return;
+            }
+
+            showToast(`Menyimpan status ${target.nama} ke Google Sheets...`);
+            try {
+                await fetch(gsheetUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "updateStatus",
+                        regNumber: regNumber,
+                        nis: target.nis,
+                        status: newStatus
+                    })
+                });
+                showToast(`Status ${target.nama} diperbarui menjadi "${newStatus}" di Google Sheets.`);
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal mengirim perubahan status ke Google Sheets.", "error");
+            }
+        }
+
+        async function deleteApplicant(regNumber) {
+            const idx = applicants.findIndex(function(a) {
+                return a.regNumber === regNumber;
+            });
+            if (idx === -1) return;
+
+            const target = applicants[idx];
+            const confirmed = window.confirm(
+                `Hapus permanen data pendaftar atas nama ${target.nama} (${target.regNumber}) dari Google Sheets?`
+            );
+            if (!confirmed) return;
+
+            const removed = applicants.splice(idx, 1)[0];
+            saveApplicantsToStorage();
+            renderAllViews();
+
+            const isLive = gsheetUrl && gsheetUrl.startsWith("https://script.google.com/");
+            if (!isLive) {
+                showToast(`Data ${removed.nama} dihapus dari penyimpanan lokal.`);
+                return;
+            }
+
+            showToast(`Menghapus data ${removed.nama} dari Google Sheets...`);
+            try {
+                await fetch(gsheetUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "delete",
+                        regNumber: removed.regNumber,
+                        nis: removed.nis
+                    })
+                });
+                showToast(`Data ${removed.nama} berhasil dihapus permanen dari Google Sheets.`);
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal menghapus baris di Google Sheets. Periksa koneksi internet.", "error");
+            }
+        }
+
+        function clearLocalCacheAndResync() {
+            localStorage.removeItem(STORAGE_APPLICANTS);
+            applicants = [];
+            renderAllViews();
+            syncFromGoogleSheet(false);
+        }
+
+        function exportToCSV() {
+            const headers = [
+                "No. Pendaftaran", "Nama Lengkap", "Kelas",
+                "Jenis Kelamin", "WhatsApp", "Minat Divisi Utama", "Divisi Cadangan", "Catatan", "Status Seleksi"
+            ];
+            const rows = [headers.join(",")];
+            applicants.forEach(function(a) {
+                const cols = [
+                    `"${a.regNumber}"`,
+                    `"${a.nama.replace(/"/g, '""')}"`,
+                    `"${a.kelas}"`,
+                    `"${a.gender || '-'}"`,
+                    `"${a.whatsapp}"`,
+                    `"${a.divisiUtama}"`,
+                    `"${a.divisiCadangan}"`,
+                    `"${(a.catatan || '').replace(/"/g, '""')}"`,
+                    `"${a.status}"`
+                ];
+                rows.push(cols.join(","));
+            });
+            const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `data-pendaftar-drumband-gema-${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function saveGoogleSheetUrl() {
+            const input = getInputValue("gsheetUrlInput").trim();
+            if (!input.startsWith("https://script.google.com/")) {
+                showToast("URL tidak valid. Pastikan diawali https://script.google.com/macros/s/...", "error");
+                return;
+            }
+            gsheetUrl = input;
+            localStorage.setItem(STORAGE_GSHEET_URL, gsheetUrl);
+            updateSyncStatusUI();
+            syncFromGoogleSheet(false);
+        }
+
+        async function syncFromGoogleSheet(silent) {
+            if (!gsheetUrl || !gsheetUrl.startsWith("https://script.google.com/")) {
+                if (!silent) showToast("Masukkan dan simpan URL Google Apps Script terlebih dahulu.", "error");
+                return;
+            }
+            if (!silent) showToast("Menyinkronkan data dari Google Sheets...");
+            try {
+                const res = await fetch(gsheetUrl);
+                const data = await res.json();
+                if (data && data.status === "success") {
+                    if (Array.isArray(data.applicants)) {
+                        applicants = data.applicants;
+                    } else if (Array.isArray(data.pendaftar)) {
+                        applicants = data.pendaftar.map(function(p) {
+                            return {
+                                regNumber: p.noPendaftaran || p.id || "",
+                                nis: String(p.nis || "-"),
+                                nama: p.nama || "",
+                                kelas: p.kelas || "",
+                                gender: p.gender || "-",
+                                whatsapp: String(p.whatsapp || ""),
+                                tinggiBadan: p.tinggiBadan || "-",
+                                divisiUtama: p.divisiUtama || p.divisi || "",
+                                divisiCadangan: p.divisiCadangan || "-",
+                                catatan: p.pengalaman || p.catatan || "-",
+                                status: p.status || "Menunggu Tes"
+                            };
+                        });
+                    }
+                    if (data.regPin) {
+                        currentRegPin = String(data.regPin).trim().toUpperCase();
+                        localStorage.setItem(STORAGE_REG_PIN, currentRegPin);
+                    }
+                    if (typeof data.regOpen === "boolean") {
+                        isRegistrationOpen = data.regOpen;
+                        localStorage.setItem(STORAGE_REG_OPEN, String(isRegistrationOpen));
+                    }
+                    saveApplicantsToStorage();
+                    renderAllViews();
+                    if (!silent) {
+                        showToast(`Sinkronisasi berhasil! Memuat ${applicants.length} data pendaftar dari Spreadsheet.`);
+                    }
+                } else if (!silent) {
+                    showToast("Respons spreadsheet diterima, namun format data belum sesuai.", "error");
+                }
+            } catch (err) {
+                console.error(err);
+                if (!silent) {
+                    showToast("Gagal menarik data dari Google Sheets. Pastikan akses Web App diatur ke 'Anyone'.", "error");
+                }
+            }
+        }
+
+        function copyAppsScriptCode() {
+            const code = document.getElementById("appsScriptSource").innerText;
+            const textarea = document.createElement("textarea");
+            textarea.value = code;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                const lbl = document.getElementById("copyCodeBtnLabel");
+                if (lbl) {
+                    lbl.textContent = "Kode Tersalin!";
+                    setTimeout(function() {
+                        lbl.textContent = "Salin Kode Apps Script";
+                    }, 2000);
+                }
+                showToast("Kode Google Apps Script berhasil disalin ke clipboard.");
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(message, type) {
+            const toast = document.getElementById("globalToast");
+            const msgEl = document.getElementById("toastMessage");
+            const iconEl = document.getElementById("toastIcon");
+            if (!toast || !msgEl || !iconEl) return;
+            msgEl.textContent = message;
+            if (type === "error") {
+                iconEl.setAttribute("data-lucide", "alert-circle");
+                iconEl.className = "w-5 h-5 text-red-400 shrink-0 mt-0.5";
+            } else {
+                iconEl.setAttribute("data-lucide", "check-circle");
+                iconEl.className = "w-5 h-5 text-yellow-400 shrink-0 mt-0.5";
+            }
+            if (window.lucide) lucide.createIcons();
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function() {
+                toast.classList.add("hidden");
+            }, 4000);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            const map = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+            return String(str).replace(/[&<>"']/g, function(m) {
+                return map[m];
+            });
+        }
+    </script>
+</body>
+</html>
