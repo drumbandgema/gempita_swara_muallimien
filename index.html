@@ -49,7 +49,7 @@
 
                 <nav class="hidden md:flex items-center gap-1 lg:gap-2">
                     <button type="button" data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Beranda</button>
-                    <button type="button" data-nav="divisi" onclick="navigateTo('divisi')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Divisi &amp; Kuota</button>
+                    <button type="button" data-nav="divisi" onclick="navigateTo('divisi')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Divisi & Kuota</button>
                     <button type="button" data-nav="daftar" onclick="navigateTo('daftar')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Daftar Sekarang</button>
                     <button type="button" data-nav="status" onclick="navigateTo('status')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer">Cek Status</button>
                     <div class="h-5 w-px bg-zinc-200 mx-1"></div>
@@ -73,7 +73,7 @@
                 <i data-lucide="home" class="w-4 h-4"></i><span>Beranda</span>
             </button>
             <button type="button" data-nav="divisi" onclick="navigateTo('divisi')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
-                <i data-lucide="layers" class="w-4 h-4"></i><span>Divisi &amp; Kuota (10 Alat)</span>
+                <i data-lucide="layers" class="w-4 h-4"></i><span>Divisi & Kuota (10 Alat)</span>
             </button>
             <button type="button" data-nav="daftar" onclick="navigateTo('daftar')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
                 <i data-lucide="file-edit" class="w-4 h-4"></i><span>Daftar Sekarang</span>
@@ -82,7 +82,7 @@
                 <i data-lucide="search-check" class="w-4 h-4"></i><span>Cek Status Seleksi</span>
             </button>
             <button type="button" data-nav="pelatih" onclick="navigateTo('pelatih')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
-                <i data-lucide="lock" class="w-4 h-4"></i><span>Panel Pelatih &amp; Spreadsheet</span>
+                <i data-lucide="lock" class="w-4 h-4"></i><span>Panel Pelatih</span>
             </button>
         </div>
     </header>
@@ -102,7 +102,7 @@
                             <div class="flex flex-wrap items-center gap-2.5">
                                 <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-yellow-400/15 text-yellow-300 border border-yellow-400/40">
                                     <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
-                                    Open Recruitment Tahun Ajaran 2026-2027
+                                    Open Recruitment Semester Genap Tahun Ajaran 2026-2027
                                 </span>
                                 <span id="heroSyncBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-black/40 text-zinc-200 border border-white/15">
                                     <i data-lucide="database" class="w-3.5 h-3.5 text-yellow-400"></i>
@@ -203,7 +203,7 @@
                     </div>
                     <div class="bg-white border border-zinc-200 rounded-2xl p-6 relative">
                         <div class="w-9 h-9 rounded-xl bg-[#111115] text-yellow-400 font-extrabold text-sm flex items-center justify-center mb-4">3</div>
-                        <h3 class="font-bold text-base text-[#111115] mb-2">Pengenalan &amp; Pemetaan</h3>
+                        <h3 class="font-bold text-base text-[#111115] mb-2">Pengenalan & Pemetaan</h3>
                         <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">Mengikuti latihan rutin setiap hari Selasa pukul 15.30-17.00 WIB untuk pengenalan ritme dasar, PBB, dan pemetaan alat oleh pelatih.</p>
                     </div>
                     <div class="bg-white border border-zinc-200 rounded-2xl p-6 relative">
@@ -267,7 +267,7 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                     <div>
                         <span class="text-xs font-extrabold uppercase tracking-widest text-maroon-800">Formasi Pasukan GEMA</span>
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111115] mt-1">10 Divisi &amp; Kuota Instrumen</h1>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111115] mt-1">10 Divisi & Kuota Instrumen</h1>
                         <p class="text-sm text-zinc-600 mt-1.5 max-w-2xl">Pilih minat posisi awal yang paling sesuai dengan karaktermu. Divisi yang kuota pendaftarnya telah penuh otomatis terkunci di formulir.</p>
                     </div>
                     <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 self-start md:self-auto">
@@ -305,12 +305,12 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div class="sm:col-span-2">
                                     <label for="inputNama" class="block text-sm font-semibold text-[#111115] mb-1.5">Nama Lengkap Siswa <span class="text-red-600">*</span></label>
-                                    <input type="text" id="inputNama" required placeholder="Contoh: Muhammad Naufal Ramadhan" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
+                                    <input type="text" id="inputNama" required placeholder="Contoh: Gibran Rakabuming Raka" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
                                     <p id="err-inputNama" class="hidden text-xs text-red-600 mt-1 font-medium">Nama lengkap wajib diisi.</p>
-                                    </div>
+                                </div>
                                 <div>
                                     <label for="inputKelas" class="block text-sm font-semibold text-[#111115] mb-1.5">Kelas (VII - XII) <span class="text-red-600">*</span></label>
-                                    <input type="text" id="inputKelas" required placeholder="Contoh: VII-A, IX-B, atau XI IPA 1" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
+                                    <input type="text" id="inputKelas" required placeholder="Contoh: VII-1, IX-3, atau XI-1" class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors">
                                     <p id="err-inputKelas" class="hidden text-xs text-red-600 mt-1 font-medium">Kelas wajib diisi.</p>
                                 </div>
                                 <div>
@@ -370,9 +370,9 @@
                         </div>
 
                         <div class="space-y-4 pt-2">
-                            <h2 class="text-xs font-bold uppercase tracking-wider text-maroon-800 border-b border-zinc-100 pb-2">3. Pengalaman &amp; Kondisi Fisik</h2>
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-maroon-800 border-b border-zinc-100 pb-2">3. Pengalaman & Kondisi Fisik</h2>
                             <div>
-                                <label for="inputCatatan" class="block text-sm font-semibold text-[#111115] mb-1.5">Catatan Kesehatan / Pengalaman Musik &amp; PBB <span class="text-zinc-400 font-normal">(Opsional)</span></label>
+                                <label for="inputCatatan" class="block text-sm font-semibold text-[#111115] mb-1.5">Catatan Kesehatan / Pengalaman Musik & PBB <span class="text-zinc-400 font-normal">(Opsional)</span></label>
                                 <textarea id="inputCatatan" rows="3" placeholder="Contoh: Pernah ikut drumband posisi Bellyra. Kondisi fisik sehat, tidak ada riwayat asma." class="w-full px-4 py-3 rounded-xl border border-zinc-200 text-sm focus:outline-none focus:border-maroon-800 focus:ring-2 focus:ring-maroon-800/15 transition-colors"></textarea>
                             </div>
 
@@ -430,7 +430,7 @@
             <div class="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
                 <div class="text-center mb-8">
                     <span class="text-xs font-extrabold uppercase tracking-widest text-maroon-800">Portal Pengumuman GEMA</span>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111115] mt-1">Cek Status Pendaftaran &amp; Seleksi</h1>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111115] mt-1">Cek Status Pendaftaran & Seleksi</h1>
                     <p class="text-sm text-zinc-600 mt-2">Masukkan <strong>NIS</strong> atau <strong>Nomor Pendaftaran</strong> untuk melihat status keanggotaan dan keputusan pelatih.</p>
                 </div>
                 <div class="bg-white border border-zinc-200 rounded-2xl p-6 shadow-xs">
@@ -450,7 +450,7 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
                 <div id="coachLoginBox" class="max-w-md mx-auto bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 shadow-xs text-center">
                     <div class="w-12 h-12 rounded-2xl bg-maroon-900 text-yellow-400 flex items-center justify-center mx-auto mb-4"><i data-lucide="shield-lock" class="w-6 h-6"></i></div>
-                    <h1 class="text-xl font-extrabold text-[#111115]">Akses Panel Pelatih &amp; Pengurus</h1>
+                    <h1 class="text-xl font-extrabold text-[#111115]">Akses Panel Pelatih & Pengurus</h1>
                     <p class="text-xs sm:text-sm text-zinc-500 mt-1.5">Masukkan kode akses pelatih untuk mengatur kuota instrumen, memverifikasi kelulusan, dan menyinkronkan data Google Sheets.</p>
                     <form id="coachLoginForm" class="mt-6 space-y-4">
                         <div class="relative">
@@ -466,7 +466,7 @@
                     <div class="bg-gradient-to-r from-[#111115] to-maroon-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <div class="flex items-center gap-2 text-yellow-400 text-xs font-bold uppercase tracking-wider"><i data-lucide="sliders" class="w-4 h-4"></i><span>Control Center Pelatih GEMA</span></div>
-                            <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Manajemen Kuota, Seleksi &amp; Google Sheets</h1>
+                            <h1 class="text-xl sm:text-2xl font-extrabold mt-1">Manajemen Kuota, Seleksi & Google Sheets</h1>
                         </div>
                         <button type="button" onclick="logoutCoach()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-black/40 hover:bg-black/60 text-zinc-200 border border-white/15 text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto">
                             <i data-lucide="log-out" class="w-4 h-4"></i><span>Kunci Panel</span>
@@ -489,7 +489,7 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <h2 class="text-lg font-extrabold text-[#111115]">Batas Kuota Maksimal Per Instrumen</h2>
-                                <p class="text-xs sm:text-sm text-zinc-500">Ubah angka kuota di bawah ini. Jika jumlah pendaftar &ge; kuota maksimal, pilihan otomatis terkunci di formulir pendaftaran.</p>
+                                <p class="text-xs sm:text-sm text-zinc-500">Ubah angka kuota di bawah ini. Jika jumlah pendaftar ≥ kuota maksimal, pilihan otomatis terkunci di formulir pendaftaran.</p>
                             </div>
                             <button type="button" onclick="saveQuotaSettings()" class="px-5 py-3 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer shrink-0">Simpan Perubahan Kuota</button>
                         </div>
@@ -558,7 +558,7 @@
                         </div>
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Kode Google Apps Script (Create, Update Status &amp; Delete)</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-zinc-500">Kode Google Apps Script (Create, Update Status & Delete)</span>
                                 <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold transition-colors cursor-pointer">
                                     <i data-lucide="copy" class="w-3.5 h-3.5"></i><span id="copyCodeBtnLabel">Salin Kode Apps Script</span>
                                 </button>
@@ -569,7 +569,7 @@
   var rows = sheetData.getDataRange().getValues();
   var applicants = [];
 
-  for (var i = 1; i &lt; rows.length; i++) {
+  for (var i = 1; i < rows.length; i++) {
     if (!rows[i][1]) continue;
     applicants.push({
       regNumber: String(rows[i][1]).trim(),
@@ -615,7 +615,7 @@ function doPost(e) {
 
     if (action === "delete") {
       var targetReg = String(payload.regNumber || "").trim();
-      for (var d = rows.length - 1; d &gt;= 1; d--) {
+      for (var d = rows.length - 1; d >= 1; d--) {
         if (String(rows[d][1]).trim() === targetReg) {
           sheet.deleteRow(d + 1);
           return ContentService
@@ -630,7 +630,7 @@ function doPost(e) {
 
     if (action === "updateStatus") {
       var updReg = String(payload.regNumber || "").trim();
-      for (var u = 1; u &lt; rows.length; u++) {
+      for (var u = 1; u < rows.length; u++) {
         if (String(rows[u][1]).trim() === updReg) {
           sheet.getRange(u + 1, 11).setValue(payload.status || "Menunggu Tes");
           return ContentService
@@ -644,7 +644,7 @@ function doPost(e) {
     }
 
     var currentDivCount = 0;
-    for (var i = 1; i &lt; rows.length; i++) {
+    for (var i = 1; i < rows.length; i++) {
       var existingNis = String(rows[i][2]).replace(/^'/, "").trim();
       if (existingNis === String(payload.nis).trim()) {
         return ContentService
@@ -656,7 +656,7 @@ function doPost(e) {
       }
     }
 
-    if (payload.maxQuota &amp;&amp; currentDivCount &gt;= Number(payload.maxQuota)) {
+    if (payload.maxQuota && currentDivCount >= Number(payload.maxQuota)) {
       return ContentService
         .createTextOutput(JSON.stringify({
           status: "error",
@@ -715,7 +715,7 @@ function doPost(e) {
                     <p class="text-xs text-zinc-500 leading-relaxed">Ekstrakurikuler Drumband Madrasah Mu'allimien Muhammadiyah Leuwiliang-Bogor. Membentuk karakter disiplin, solid, musikal, dan berprestasi.</p>
                 </div>
                 <div class="space-y-2 text-xs text-zinc-600">
-                    <h4 class="font-bold text-[#111115] uppercase tracking-wider">Sekretariat &amp; Jadwal Latihan</h4>
+                    <h4 class="font-bold text-[#111115] uppercase tracking-wider">Sekretariat & Jadwal Latihan</h4>
                     <p class="flex items-start gap-2 leading-relaxed">
                         <i data-lucide="map-pin" class="w-4 h-4 text-maroon-800 shrink-0 mt-0.5"></i>
                         <span>Jln. Raya Leuwiliang No.106 Lantai 2 Komplek Kelas 10 Madrasah Mu'allimien Muhammadiyah Leuwiliang-Bogor</span>
@@ -733,17 +733,17 @@ function doPost(e) {
                     </p>
                     <div class="pt-2 flex flex-wrap gap-3 font-semibold text-[#111115]">
                         <button type="button" onclick="navigateTo('beranda')" class="hover:text-maroon-800 cursor-pointer">Beranda</button>
-                        <span>&bull;</span>
+                        <span>•</span>
                         <button type="button" onclick="navigateTo('divisi')" class="hover:text-maroon-800 cursor-pointer">Kuota Divisi</button>
-                        <span>&bull;</span>
+                        <span>•</span>
                         <button type="button" onclick="navigateTo('daftar')" class="hover:text-maroon-800 cursor-pointer">Daftar</button>
-                        <span>&bull;</span>
+                        <span>•</span>
                         <button type="button" onclick="navigateTo('status')" class="hover:text-maroon-800 cursor-pointer">Cek Status</button>
                     </div>
                 </div>
             </div>
             <div class="border-t border-zinc-100 mt-8 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
-                <p>&copy; 2026 Drumband GEMA - Gempita Swara Mu'allimien. Hak Cipta Dilindungi.</p>
+                <p>© 2026 Drumband GEMA - Gempita Swara Mu'allimien. Hak Cipta Dilindungi.</p>
                 <p>Madrasah Mu'allimien Muhammadiyah Leuwiliang-Bogor</p>
             </div>
         </div>
@@ -774,6 +774,11 @@ function doPost(e) {
         let gsheetUrl = localStorage.getItem(STORAGE_GSHEET_URL) || DEFAULT_GSHEET_URL;
         let isCoachAuthenticated = false;
         let currentPage = "beranda";
+
+        function getInputValue(id) {
+            const el = document.getElementById(id);
+            return el ? el.value : "";
+        }
 
         document.addEventListener("DOMContentLoaded", function() {
             loadStateFromStorage();
@@ -1133,7 +1138,7 @@ function doPost(e) {
             if (statusForm) {
                 statusForm.addEventListener("submit", function(e) {
                     e.preventDefault();
-                    performStatusSearch(document.getElementById("statusSearchInput").value);
+                    performStatusSearch(getInputValue("statusSearchInput"));
                 });
             }
 
@@ -1141,7 +1146,7 @@ function doPost(e) {
             if (coachForm) {
                 coachForm.addEventListener("submit", function(e) {
                     e.preventDefault();
-                    const pin = document.getElementById("coachPinInput").value.trim();
+                    const pin = getInputValue("coachPinInput").trim();
                     if (pin === COACH_PIN) {
                         isCoachAuthenticated = true;
                         document.getElementById("coachPinError").classList.add("hidden");
@@ -1177,17 +1182,18 @@ function doPost(e) {
             hideFormAlert();
             clearFormErrors();
 
-            const nama = document.getElementById("inputNama").value.trim();
-            const nis = document.getElementById("inputNis").value.trim();
-            const kelas = document.getElementById("inputKelas").value.trim().toUpperCase();
-            const whatsapp = document.getElementById("inputWhatsapp").value.trim();
-            const tinggiRaw = document.getElementById("inputTinggi").value.trim();
+            const nama = getInputValue("inputNama").trim();
+            const nis = getInputValue("inputNis").trim();
+            const kelas = getInputValue("inputKelas").trim().toUpperCase();
+            const whatsapp = getInputValue("inputWhatsapp").trim();
+            const tinggiRaw = getInputValue("inputTinggi").trim();
             const tinggiNum = parseInt(tinggiRaw, 10);
             const genderEl = document.querySelector('input[name="inputGender"]:checked');
-            const divisiUtama = document.getElementById("selectDivisiUtama").value;
-            const divisiCadangan = document.getElementById("selectDivisiCadangan").value;
-            const catatanRaw = document.getElementById("inputCatatan").value.trim();
-            const izin = document.getElementById("inputIzin").checked;
+            const divisiUtama = getInputValue("selectDivisiUtama");
+            const divisiCadangan = getInputValue("selectDivisiCadangan");
+            const catatanRaw = getInputValue("inputCatatan").trim();
+            const izinEl = document.getElementById("inputIzin");
+            const izin = izinEl ? izinEl.checked : false;
 
             let valid = true;
             if (!nama) { showError("inputNama"); valid = false; }
@@ -1195,9 +1201,17 @@ function doPost(e) {
             if (!kelas) { showError("inputKelas"); valid = false; }
             if (!whatsapp || whatsapp.length < 9) { showError("inputWhatsapp"); valid = false; }
             if (!tinggiRaw || isNaN(tinggiNum) || tinggiNum < 110 || tinggiNum > 220) { showError("inputTinggi"); valid = false; }
-            if (!genderEl) { document.getElementById("err-inputGender").classList.remove("hidden"); valid = false; }
+            if (!genderEl) {
+                const gErr = document.getElementById("err-inputGender");
+                if (gErr) gErr.classList.remove("hidden");
+                valid = false;
+            }
             if (!divisiUtama) { showError("selectDivisiUtama"); valid = false; }
-            if (!izin) { document.getElementById("err-inputIzin").classList.remove("hidden"); valid = false; }
+            if (!izin) {
+                const iErr = document.getElementById("err-inputIzin");
+                if (iErr) iErr.classList.remove("hidden");
+                valid = false;
+            }
 
             if (!valid) {
                 showFormAlert("Mohon lengkapi semua kolom wajib yang bertanda merah.", "error");
@@ -1251,8 +1265,8 @@ function doPost(e) {
 
             const btnSubmit = document.getElementById("btnSubmitForm");
             const btnText = document.getElementById("btnSubmitText");
-            btnSubmit.disabled = true;
-            btnText.textContent = "Memproses Pendaftaran...";
+            if (btnSubmit) btnSubmit.disabled = true;
+            if (btnText) btnText.textContent = "Memproses Pendaftaran...";
 
             const isLive = gsheetUrl && gsheetUrl.startsWith("https://script.google.com/");
             try {
@@ -1278,15 +1292,17 @@ function doPost(e) {
                 console.error(err);
                 showFormAlert("Gagal terhubung ke server. Periksa koneksi internet Anda dan coba lagi.", "error");
             } finally {
-                btnSubmit.disabled = false;
-                btnText.textContent = "Kirim Formulir Pendaftaran";
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnText) btnText.textContent = "Kirim Formulir Pendaftaran";
             }
         }
 
         function showRegistrationReceipt(data, isLive) {
-            document.getElementById("registrationFormCard").classList.add("hidden");
+            const formCard = document.getElementById("registrationFormCard");
             const receiptCard = document.getElementById("registrationSuccessCard");
-            receiptCard.classList.remove("hidden");
+            if (formCard) formCard.classList.add("hidden");
+            if (receiptCard) receiptCard.classList.remove("hidden");
+
             document.getElementById("receiptRegNumber").textContent = data.regNumber;
             document.getElementById("receiptNama").textContent = data.nama;
             document.getElementById("receiptNisKelas").textContent = `${data.nis} / ${data.kelas} / ${data.tinggiBadan}`;
@@ -1294,18 +1310,23 @@ function doPost(e) {
             document.getElementById("receiptCadangan").textContent = data.divisiCadangan || "-";
 
             const badge = document.getElementById("receiptSyncBadge");
-            if (isLive) {
-                badge.className = "inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800";
-                badge.textContent = "Terkirim ke Google Sheets Panitia";
-            } else {
-                badge.className = "inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-yellow-100 text-yellow-800";
-                badge.textContent = "Tersimpan di Penyimpanan Lokal";
+            if (badge) {
+                if (isLive) {
+                    badge.className = "inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800";
+                    badge.textContent = "Terkirim ke Google Sheets Panitia";
+                } else {
+                    badge.className = "inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-yellow-100 text-yellow-800";
+                    badge.textContent = "Tersimpan di Penyimpanan Lokal";
+                }
             }
 
-            document.getElementById("btnGoToCheckStatus").onclick = function() {
-                navigateTo("status");
-                quickSearchStatus(data.regNumber);
-            };
+            const btnCheck = document.getElementById("btnGoToCheckStatus");
+            if (btnCheck) {
+                btnCheck.onclick = function() {
+                    navigateTo("status");
+                    quickSearchStatus(data.regNumber);
+                };
+            }
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -1683,7 +1704,7 @@ function doPost(e) {
         }
 
         function saveGoogleSheetUrl() {
-            const input = document.getElementById("gsheetUrlInput").value.trim();
+            const input = getInputValue("gsheetUrlInput").trim();
             if (!input.startsWith("https://script.google.com/")) {
                 showToast("URL tidak valid. Pastikan diawali https://script.google.com/macros/s/...", "error");
                 return;
@@ -1750,10 +1771,12 @@ function doPost(e) {
             try {
                 document.execCommand("copy");
                 const lbl = document.getElementById("copyCodeBtnLabel");
-                lbl.textContent = "Kode Tersalin!";
-                setTimeout(function() {
-                    lbl.textContent = "Salin Kode Apps Script";
-                }, 2000);
+                if (lbl) {
+                    lbl.textContent = "Kode Tersalin!";
+                    setTimeout(function() {
+                        lbl.textContent = "Salin Kode Apps Script";
+                    }, 2000);
+                }
                 showToast("Kode Google Apps Script berhasil disalin ke clipboard.");
             } finally {
                 document.body.removeChild(textarea);
